@@ -25,6 +25,7 @@
 
 // Spare parts
 
+#include "i18n_zh.h"
 #include "picsimlab5.h"
 #include "picsimlab1.h"
 #include "picsimlab2.h"
@@ -58,7 +59,8 @@ void CPWindow5::_EvOnShow(CControl* control) {
 }
 
 void CPWindow5::menu1_EvMenuActive(CControl* control) {
-    PartToCreate = ((CItemMenu*)control)->GetText().utf8_str();
+    // Use canonical internal Name (English), not localized bilingual display Text.
+    PartToCreate = ((CItemMenu*)control)->GetName().utf8_str();
 
     if (SpareParts.GetCount() < MAX_PARTS) {
         part* Part = SpareParts.AddPart((const char*)PartToCreate.c_str(), 50 - offsetx, 50 - offsety);
@@ -75,7 +77,7 @@ void CPWindow5::_EvOnCreate(CControl* control) {
     for (int i = 0; i < NUM_PARTS; i++) {
         MParts[i].SetFOwner(this);
         MParts[i].SetName(lxString::FromUTF8(parts_list[i].name));
-        MParts[i].SetText(lxString::FromUTF8(parts_list[i].name));
+        MParts[i].SetText(zh::PartMenuLabel(parts_list[i].name));
         MParts[i].EvMenuActive = EVMENUACTIVE & CPWindow5::menu1_EvMenuActive;
 
         if (!strcmp(parts_list[i].menu, "Input")) {
@@ -92,7 +94,7 @@ void CPWindow5::_EvOnCreate(CControl* control) {
     SetTitle(((PICSimLab.GetInstanceNumber() > 0)
                   ? lxString::FromUTF8("PICSimLab[" + std::to_string(PICSimLab.GetInstanceNumber()) + "] - ")
                   : lxT("PICSimLab - ")) +
-             lxString::FromUTF8("Spare parts"));
+             zh::Tr("外设元件 (Spare parts)"));
 
     if (SpareParts.GetLoadConfigFile().length() > 0)
         SpareParts.LoadConfig(SpareParts.GetLoadConfigFile());
@@ -166,10 +168,10 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
         Application->ACreateWindow(Windows[PW_WPROP]);
         Windows[PW_WPROP]->HideExclusive();
         Windows[PW_WPROP]->DestroyChilds();
-        Windows[PW_WPROP]->SetTitle(lxString::FromUTF8(SpareParts.GetPart(PartSelected)->GetName()) + lxT(" [id=") +
+        Windows[PW_WPROP]->SetTitle(zh::PartMenuLabel(SpareParts.GetPart(PartSelected)->GetName()) + lxT(" [id=") +
                                     lxString::FromUTF8(std::to_string(SpareParts.GetPart(PartSelected)->GetId())) +
                                     lxT("]"));
-        Windows[PW_WPROP]->SetWidth(370);
+        Windows[PW_WPROP]->SetWidth(380);
         Windows[PW_WPROP]->SetX(GetX() +
                                 ((SpareParts.GetPart(PartSelected)->GetX() + offsetx) * SpareParts.GetScale()));
         Windows[PW_WPROP]->SetY(GetY() +
@@ -184,7 +186,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
 
         char name[20];
         int y = 32;
-        int x = 54;
+        int x = 32;
         int dual = (itemc > 15) ? itemc / 2 : itemc * 2;
         for (int i = 0; i < itemc; i++) {
             switch (items[i].pcw_type) {
@@ -193,8 +195,8 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     label = new CLabel;
                     label->SetName(lxString::FromUTF8(name));
                     label->SetFOwner(Windows[PW_WPROP]);
-                    label->SetText(lxString::FromUTF8(items[i].label));
-                    label->SetWidth(60);
+                    label->SetText(zh::PropLabel(items[i].label));
+                    label->SetWidth(84);
                     label->SetHeight(20);
                     label->SetX(x);
                     label->SetY(y + 3);
@@ -206,7 +208,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     combo->SetFOwner(Windows[PW_WPROP]);
                     combo->SetWidth(200);
                     combo->SetHeight(26);
-                    combo->SetX(x + 68);
+                    combo->SetX(x + 92);
                     combo->SetY(y);
                     Windows[PW_WPROP]->CreateChild(combo);
                     break;
@@ -222,8 +224,8 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     label = new CLabel;
                     label->SetName(lxString::FromUTF8(name));
                     label->SetFOwner(Windows[PW_WPROP]);
-                    label->SetText(lxString::FromUTF8(lb1));
-                    label->SetWidth(60);
+                    label->SetText(zh::PropLabel(lb1 ? lb1 : ""));
+                    label->SetWidth(84);
                     label->SetHeight(20);
                     label->SetX(x);
                     label->SetY(y + 3);
@@ -233,10 +235,10 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     label = new CLabel;
                     label->SetName(lxString::FromUTF8(name));
                     label->SetFOwner(Windows[PW_WPROP]);
-                    label->SetText(lxString::FromUTF8(lb2));
+                    label->SetText(zh::PropLabel(lb2 ? lb2 : ""));
                     label->SetWidth(200);
                     label->SetHeight(20);
-                    label->SetX(x + 76);
+                    label->SetX(x + 100);
                     label->SetY(y + 3);
                     Windows[PW_WPROP]->CreateChild(label);
                 } break;
@@ -245,8 +247,8 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     label = new CLabel;
                     label->SetName(lxString::FromUTF8(name));
                     label->SetFOwner(Windows[PW_WPROP]);
-                    label->SetText(lxString::FromUTF8(items[i].label));
-                    label->SetWidth(60);
+                    label->SetText(zh::PropLabel(items[i].label));
+                    label->SetWidth(84);
                     label->SetHeight(20);
                     label->SetX(x);
                     label->SetY(y + 3);
@@ -258,7 +260,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     spind->SetFOwner(Windows[PW_WPROP]);
                     spind->SetWidth(200);
                     spind->SetHeight(30);
-                    spind->SetX(x + 68);
+                    spind->SetX(x + 92);
                     spind->SetY(y);
                     Windows[PW_WPROP]->CreateChild(spind);
                     break;
@@ -267,8 +269,8 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     label = new CLabel;
                     label->SetName(lxString::FromUTF8(name));
                     label->SetFOwner(Windows[PW_WPROP]);
-                    label->SetText(lxString::FromUTF8(items[i].label));
-                    label->SetWidth(60);
+                    label->SetText(zh::PropLabel(items[i].label));
+                    label->SetWidth(84);
                     label->SetHeight(20);
                     label->SetX(x);
                     label->SetY(y + 3);
@@ -280,7 +282,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     spin->SetFOwner(Windows[PW_WPROP]);
                     spin->SetWidth(200);
                     spin->SetHeight(30);
-                    spin->SetX(x + 68);
+                    spin->SetX(x + 92);
                     spin->SetY(y);
                     Windows[PW_WPROP]->CreateChild(spin);
                     break;
@@ -289,8 +291,8 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     label = new CLabel;
                     label->SetName(lxString::FromUTF8(name));
                     label->SetFOwner(Windows[PW_WPROP]);
-                    label->SetText(lxString::FromUTF8(items[i].label));
-                    label->SetWidth(60);
+                    label->SetText(zh::PropLabel(items[i].label));
+                    label->SetWidth(84);
                     label->SetHeight(20);
                     label->SetX(x);
                     label->SetY(y + 3);
@@ -302,7 +304,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     edit->SetFOwner(Windows[PW_WPROP]);
                     edit->SetWidth(200);
                     edit->SetHeight(26);
-                    edit->SetX(x + 68);
+                    edit->SetX(x + 92);
                     edit->SetY(y);
                     Windows[PW_WPROP]->CreateChild(edit);
                     break;
@@ -313,7 +315,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     text->SetFOwner(Windows[PW_WPROP]);
                     text->SetWidth(340);
                     text->SetHeight(128);
-                    text->SetX(x - 44);
+                    text->SetX(x - 16);
                     text->SetY(y);
                     Windows[PW_WPROP]->CreateChild(text);
                     y += 110;
@@ -323,8 +325,8 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     label = new CLabel;
                     label->SetName(lxString::FromUTF8(name));
                     label->SetFOwner(Windows[PW_WPROP]);
-                    label->SetText(lxString::FromUTF8(items[i].label));
-                    label->SetWidth(60);
+                    label->SetText(zh::PropLabel(items[i].label));
+                    label->SetWidth(84);
                     label->SetHeight(20);
                     label->SetX(x);
                     label->SetY(y + 3);
@@ -336,7 +338,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     combo->SetFOwner(Windows[PW_WPROP]);
                     combo->SetWidth(200);
                     combo->SetHeight(26);
-                    combo->SetX(x + 68);
+                    combo->SetX(x + 92);
                     combo->SetY(y);
                     Windows[PW_WPROP]->CreateChild(combo);
 
@@ -346,7 +348,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                     combo->SetFOwner(Windows[PW_WPROP]);
                     combo->SetWidth(150);
                     combo->SetHeight(26);
-                    combo->SetX(x + 278);
+                    combo->SetX(x + 302);
                     combo->SetY(y);
                     Windows[PW_WPROP]->CreateChild(combo);
 
@@ -362,8 +364,8 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
             if (i + 1 >= dual) {
                 dual = 2 * itemc;
                 y = 32;
-                x = 54 + 370;
-                Windows[PW_WPROP]->SetWidth(370 * 2);
+                x = 32 + 380;
+                Windows[PW_WPROP]->SetWidth(380 * 2);
             }
         }
 
@@ -371,7 +373,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
         button = new CButton;
         button->SetName(lxT("button1"));
         button->SetFOwner(Windows[PW_WPROP]);
-        button->SetText(lxT("Ok"));
+        button->SetText(zh::Tr("确定"));
         button->SetWidth(65);
         button->SetHeight(28);
         button->SetX((Windows[PW_WPROP]->GetWidth() / 2) - 75);
@@ -383,7 +385,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
         button = new CButton;
         button->SetName(lxT("button2"));
         button->SetFOwner(Windows[PW_WPROP]);
-        button->SetText(lxT("Cancel"));
+        button->SetText(zh::Tr("取消"));
         button->SetWidth(65);
         button->SetHeight(28);
         button->SetX((Windows[PW_WPROP]->GetWidth() / 2) + 10);
@@ -410,6 +412,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
                 // Windows[WPROP]->SetCanDestroy (false);
 
                 SpareParts.GetPart(PartSelected)->ConfigurePropertiesWindow();
+                zh::TranslateLoadedWindow(Windows[PW_WPROP]);
 
                 button = (CButton*)Windows[PW_WPROP]->GetChildByName(lxT("button1"));
                 if (button) {
@@ -431,7 +434,7 @@ void CPWindow5::pmenu2_Properties_EvMenuActive(CControl* control) {
 
         } else {
             PICSimLab.RegisterError("PICSimLab",
-                                    SpareParts.GetPart(PartSelected)->GetName() + ": File not found! \n" + fname);
+                                    SpareParts.GetPart(PartSelected)->GetName() + ": 未找到属性文件!\n" + fname);
         }
     }
 }
@@ -556,13 +559,13 @@ void CPWindow5::timer1_EvOnTime(CControl* control) {
         tc = 0;
         char field[100];
         snprintf(field, 100, "Use Alias: %s", (SpareParts.GetUseAlias() == 1) ? "On" : "Off");
-        statusbar1.SetField(0, lxString::FromUTF8(field));
+        statusbar1.SetField(0, zh::StatusText(field));
 
         snprintf(field, 100, "Scale: %3.1f", SpareParts.GetScale());
-        statusbar1.SetField(1, lxString::FromUTF8(field));
+        statusbar1.SetField(1, zh::StatusText(field));
 
         snprintf(field, 100, "Offset: %3i %3i", offsetx, offsety);
-        statusbar1.SetField(2, lxString::FromUTF8(field));
+        statusbar1.SetField(2, zh::StatusText(field));
     }
 }
 
@@ -663,7 +666,7 @@ void CPWindow5::DeleteParts(void) {
 void CPWindow5::menu1_File_Newconfiguration_EvMenuActive(CControl* control) {
     if (SpareParts.GetCount() > 0) {
 #ifndef __EMSCRIPTEN__
-        if (Dialog_sz(lxT("Save current configuration?"), 400, 200)) {
+        if (Dialog_sz(zh::Tr("是否保存当前外设配置?"), 400, 200)) {
             menu1_File_Saveconfiguration_EvMenuActive(control);
         }
 #endif
@@ -682,7 +685,7 @@ void CPWindow5::menu1_File_Saveconfiguration_EvMenuActive(CControl* control) {
 #else
     SpareParts.Setfdtype(-1);
     filedialog1.SetFileName(lxString::FromUTF8(SpareParts.GetOldFilename()));
-    filedialog1.SetFilter(lxT("PICSimLab Config. (*.pcf)|*.pcf"));
+    filedialog1.SetFilter(zh::Tr("PICSimLab 外设配置 (*.pcf)|*.pcf"));
     filedialog1.Run();
 #endif
 }
@@ -694,7 +697,7 @@ void CPWindow5::menu1_File_Loadconfiguration_EvMenuActive(CControl* control) {
     filedialog1.SetType(lxFD_OPEN | lxFD_CHANGE_DIR);
     SpareParts.Setfdtype(-1);
     filedialog1.SetFileName(lxString::FromUTF8(SpareParts.GetOldFilename()));
-    filedialog1.SetFilter(lxT("PICSimLab Config. (*.pcf)|*.pcf"));
+    filedialog1.SetFilter(zh::Tr("PICSimLab 外设配置 (*.pcf)|*.pcf"));
     filedialog1.Run();
 #endif
 }
@@ -709,7 +712,7 @@ void CPWindow5::menu1_File_Savepinalias_EvMenuActive(CControl* control) {
 #else
     SpareParts.Setfdtype(-2);
     filedialog1.SetFileName(lxString::FromUTF8(SpareParts.GetOldFilename()));
-    filedialog1.SetFilter(lxT("PICSimLab Pin Alias. (*.ppa)|*.ppa"));
+    filedialog1.SetFilter(zh::Tr("PICSimLab 引脚别名 (*.ppa)|*.ppa"));
     filedialog1.Run();
 #endif
 }
@@ -721,7 +724,7 @@ void CPWindow5::menu1_File_Loadpinalias_EvMenuActive(CControl* control) {
     filedialog1.SetType(lxFD_OPEN | lxFD_CHANGE_DIR);
     SpareParts.Setfdtype(-2);
     filedialog1.SetFileName(lxString::FromUTF8(SpareParts.GetOldFilename()));
-    filedialog1.SetFilter(lxT("PICSimLab Pin Alias. (*.ppa)|*.ppa"));
+    filedialog1.SetFilter(zh::Tr("PICSimLab 引脚别名 (*.ppa)|*.ppa"));
     filedialog1.Run();
 #endif
 }
@@ -747,7 +750,7 @@ void CPWindow5::menu1_Edit_Editpinalias_EvMenuActive(CControl* control) {
         lxExecute(lxString::FromUTF8("gedit " + alias_fname), lxEXEC_MAKE_GROUP_LEADER);
 #endif
     } else {
-        Message_sz(lxT("Pin alias file don't exist!"), 400, 200);
+        Message_sz(zh::Tr("引脚别名文件不存在!"), 400, 200);
     }
 }
 
@@ -839,9 +842,9 @@ void CPWindow5::pmenu2_Help_EvMenuActive(CControl* control) {
 }
 
 void CPWindow5::pmenu2_About_EvMenuActive(CControl* control) {
-    Message_sz(lxString::FromUTF8("Part " + SpareParts.GetPart(PartSelected)->GetName() + "\nDeveloped by " +
-                                  SpareParts.GetPart(PartSelected)->GetAboutInfo()),
-               400, 200);
+    Message_sz(zh::Tr("元件: ") + zh::PartMenuLabel(SpareParts.GetPart(PartSelected)->GetName()) +
+                   zh::Tr("\n开发者: ") + lxString::FromUTF8(SpareParts.GetPart(PartSelected)->GetAboutInfo()),
+               420, 200);
 }
 
 void CPWindow5::menu1_Help_Contents_EvMenuActive(CControl* control) {
@@ -857,10 +860,14 @@ void CPWindow5::menu1_Help_Contents_EvMenuActive(CControl* control) {
 }
 
 void CPWindow5::menu1_Help_About_EvMenuActive(CControl* control) {
-    char stemp[256];
-    snprintf(stemp, 256, "Developed by L.C. Gamboa\n <lcgamboa@yahoo.com>\n Version: %s %s %s %s", _VERSION_, _DATE_,
-             _ARCH_, _PKG_);
-    Message_sz(lxString::FromUTF8(stemp), 400, 200);
+    char stemp[400];
+    snprintf(stemp, sizeof(stemp),
+             "PICSimLab 外设元件 (简体中文版)\n\n"
+             "原作者: L.C. Gamboa <lcgamboa@yahoo.com>\n"
+             "版本: %s %s %s %s\n"
+             "中文分支: https://github.com/mrdwy/picsimlab",
+             _VERSION_, _DATE_, _ARCH_, _PKG_);
+    Message_sz(lxString::FromUTF8(stemp), 460, 220);
 }
 
 void CPWindow5::filedialog1_EvOnClose(int retId) {
@@ -868,7 +875,7 @@ void CPWindow5::filedialog1_EvOnClose(int retId) {
         if ((filedialog1.GetType() == (lxFD_SAVE | lxFD_CHANGE_DIR))) {
             if (PICSimLab.SystemCmd(PSC_FILEEXISTS, filedialog1.GetFileName().utf8_str())) {
                 if (!Dialog_sz(
-                        lxString::FromUTF8("Overwriting file: ") + basename(filedialog1.GetFileName()) + lxT("?"), 400,
+                        zh::Tr("是否覆盖已有文件: ") + basename(filedialog1.GetFileName()) + lxT("?"), 400,
                         200))
                     return;
             }
@@ -903,7 +910,7 @@ void CPWindow5::filedialog1_EvOnClose(int retId) {
     } else if (retId && (SpareParts.Getfdtype() == -2)) {
         if ((filedialog1.GetType() == (lxFD_SAVE | lxFD_CHANGE_DIR))) {
             if (PICSimLab.SystemCmd(PSC_FILEEXISTS, filedialog1.GetFileName().utf8_str())) {
-                if (!Dialog_sz(lxT("Overwriting file: ") + basename(filedialog1.GetFileName()) + lxT("?"), 400, 200))
+                if (!Dialog_sz(zh::Tr("是否覆盖已有文件: ") + basename(filedialog1.GetFileName()) + lxT("?"), 400, 200))
                     return;
             }
             SpareParts.SavePinAlias((const char*)filedialog1.GetFileName().utf8_str());

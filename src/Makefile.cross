@@ -13,7 +13,7 @@ override CXXFLAGS+= -Wall -g -D_WIN_ -I../dev_w64/include -I../dev_w64/include/l
 -D_VERSION_=\"$(VERSION)\" -D_SHARE_=\"share/\"  -D_LIB_=\"lib/\"
 override CXXFLAGS+= -DEXT_BROWSER
 #override CXXFLAGS+= -D_CONSOLE_LOG_
-override CXXFLAGS+= -O2 -std=c++14
+override CXXFLAGS+= -O2 -std=c++14 -finput-charset=UTF-8 -fexec-charset=UTF-8
 override CXXFLAGS+=-I../dev_w64/lib/wx/include/x86_64-w64-mingw32-msw-unicode-3.2 -I../dev_w64/include/wx-3.2 -D_FILE_OFFSET_BITS=64 -DWXUSINGDLL -D__WXMSW__
 #CXXFLAGS+=`x86_64-w64-mingw32-msw-unicode-3.2  --cxxflags` 
 

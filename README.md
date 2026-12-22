@@ -1,4 +1,6 @@
 
+> 🇨🇳 **简体中文汉化版**：查看 [README_ZH.md](./README_ZH.md) | 下载 Windows 64 位绿色版：[Releases](https://github.com/mrdwy/picsimlab/releases)
+
 [![Linux release](https://github.com/lcgamboa/picsimlab/actions/workflows/linux-release.yml/badge.svg)](https://github.com/lcgamboa/picsimlab/actions/workflows/linux-release.yml)
 [![Windows release](https://github.com/lcgamboa/picsimlab/actions/workflows/windows-release.yml/badge.svg)](https://github.com/lcgamboa/picsimlab/actions/workflows/windows-release.yml)
 

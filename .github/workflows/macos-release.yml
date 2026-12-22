@@ -1,9 +1,7 @@
 name: macOS build
 
 on:
-  workflow_run:
-    workflows: ["Linux release"]
-    types: [completed]
+  workflow_dispatch:
 
 jobs:
   buildMacOS:

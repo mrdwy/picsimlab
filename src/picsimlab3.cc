@@ -25,6 +25,7 @@
 
 // Configuration window
 
+#include "i18n_zh.h"
 #include "picsimlab3.h"
 #include "picsimlab3_d.cc"
 
@@ -56,7 +57,7 @@ void CPWindow3::_EvOnCreate(CControl* control) {
     SetTitle(((PICSimLab.GetInstanceNumber() > 0)
                   ? lxString::FromUTF8("PICSimLab[" + std::to_string(PICSimLab.GetInstanceNumber()) + "] - ")
                   : lxT("PICSimLab - ")) +
-             lxString::FromUTF8("Configuration"));
+             zh::Tr("参数配置"));
 }
 
 void CPWindow3::button1_EvMouseButtonClick(CControl* control, unsigned int button, unsigned int x, unsigned int y,
@@ -77,7 +78,7 @@ void CPWindow3::button1_EvMouseButtonClick(CControl* control, unsigned int butto
 
 #ifdef _USE_PICSTARTP_
     if (combo1.GetText() == combo2.GetText()) {
-        Message_sz("Use diferent ports!", , 400, 200);
+        Message_sz(zh::Tr("请使用不同的串口!"), 400, 200);
         return;
     }
 #endif

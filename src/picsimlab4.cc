@@ -25,6 +25,7 @@
 
 // Oscilloscope
 
+#include "i18n_zh.h"
 #include "picsimlab4.h"
 #include "lib/oscilloscope.h"
 #include "lib/picsimlab.h"
@@ -164,7 +165,7 @@ void CPWindow4::DrawScreen(void) {
         snprintf(text, 100, "CH1 %6.2fV %6.2fV %c", spind1.GetValue(), spind2.GetValue(),
                  ((togglebutton3.GetCheck() == 1) ? 'I' : 'N'));
     } else {
-        snprintf(text, 100, "CH1 Off");
+        snprintf(text, 100, "CH1 关");
     }
     draw1.Canvas.RotatedText(lxString::FromUTF8(text), 10, HMAX + 1, 0);
 
@@ -173,7 +174,7 @@ void CPWindow4::DrawScreen(void) {
         snprintf(text, 100, "CH2 %6.2fV %6.2fV %c", spind3.GetValue(), spind4.GetValue(),
                  ((togglebutton4.GetCheck() == 1) ? 'I' : 'N'));
     } else {
-        snprintf(text, 100, "CH2 Off");
+        snprintf(text, 100, "CH2 关");
     }
     draw1.Canvas.RotatedText(lxString::FromUTF8(text), 10, HMAX + 14, 0);
 
@@ -185,7 +186,7 @@ void CPWindow4::DrawScreen(void) {
     if (togglebutton5.GetCheck()) {
         snprintf(text, 100, "TRG CH%s %6.2fV ", (const char*)combo1.GetText().utf8_str(), spind7.GetValue());
     } else {
-        snprintf(text, 100, "TRG Off");
+        snprintf(text, 100, "触发 关");
     }
     draw1.Canvas.RotatedText(lxString::FromUTF8(text), WMAX / 2, HMAX + 14, 0);
 
@@ -204,49 +205,49 @@ void CPWindow4::DrawScreen(void) {
 
         switch (Oscilloscope.GetMeasures(i)) {
             case 1:
-                strcpy(text, "Vmax");
+                strcpy(text, "最大值");
                 snprintf(text1, 100, "%7.3f V", Oscilloscope.GetChannelStatus(0).Vmax);
                 snprintf(text2, 100, "%7.3f V", Oscilloscope.GetChannelStatus(1).Vmax);
                 break;
             case 2:
-                strcpy(text, "Vmin");
+                strcpy(text, "最小值");
                 snprintf(text1, 100, "%7.3f V", Oscilloscope.GetChannelStatus(0).Vmin);
                 snprintf(text2, 100, "%7.3f V", Oscilloscope.GetChannelStatus(1).Vmin);
                 break;
             case 3:
-                strcpy(text, "Vavg");
+                strcpy(text, "平均值");
                 snprintf(text1, 100, "%7.3f V", Oscilloscope.GetChannelStatus(0).Vavr);
                 snprintf(text2, 100, "%7.3f V", Oscilloscope.GetChannelStatus(1).Vavr);
                 break;
             case 4:
-                strcpy(text, "Vrms");
+                strcpy(text, "有效值");
                 snprintf(text1, 100, "%7.3f V", Oscilloscope.GetChannelStatus(0).Vrms);
                 snprintf(text2, 100, "%7.3f V", Oscilloscope.GetChannelStatus(1).Vrms);
                 break;
             case 5:
-                strcpy(text, "Frequency");
+                strcpy(text, "频率");
                 snprintf(text1, 100, "%7.0f Hz", Oscilloscope.GetChannelStatus(0).Freq);
                 snprintf(text2, 100, "%7.0f Hz", Oscilloscope.GetChannelStatus(1).Freq);
                 break;
             case 6:
-                strcpy(text, "Duty cycle");
+                strcpy(text, "占空比");
                 snprintf(text1, 100, "%7.0f %%", Oscilloscope.GetChannelStatus(0).Duty);
                 snprintf(text2, 100, "%7.0f %%", Oscilloscope.GetChannelStatus(1).Duty);
                 break;
             case 7:
-                strcpy(text, "Pos. cycle");
+                strcpy(text, "正脉宽");
                 snprintf(text1, 100, "%7.3f ms", Oscilloscope.GetChannelStatus(0).PCycle_ms);
                 snprintf(text2, 100, "%7.3f ms", Oscilloscope.GetChannelStatus(1).PCycle_ms);
                 break;
             case 8:
-                strcpy(text, "Neg. cycle");
+                strcpy(text, "负脉宽");
                 snprintf(text1, 100, "%7.3f ms",
                          Oscilloscope.GetChannelStatus(0).FCycle_ms - Oscilloscope.GetChannelStatus(0).PCycle_ms);
                 snprintf(text2, 100, "%7.3f ms",
                          Oscilloscope.GetChannelStatus(1).FCycle_ms - Oscilloscope.GetChannelStatus(1).PCycle_ms);
                 break;
             case 9:
-                strcpy(text, "Full cycle");
+                strcpy(text, "周期");
                 snprintf(text1, 100, "%7.3f ms", Oscilloscope.GetChannelStatus(0).FCycle_ms);
                 snprintf(text2, 100, "%7.3f ms", Oscilloscope.GetChannelStatus(1).FCycle_ms);
                 break;
@@ -382,7 +383,7 @@ void CPWindow4::_EvOnCreate(CControl* control) {
     SetTitle(((PICSimLab.GetInstanceNumber() > 0)
                   ? lxString::FromUTF8("PICSimLab[" + std::to_string(PICSimLab.GetInstanceNumber()) + "] - ")
                   : lxT("PICSimLab - ")) +
-             lxT("Oscilloscope"));
+             zh::Tr("示波器"));
     Oscilloscope.Reset();
     timer1.SetRunState(0);
 }

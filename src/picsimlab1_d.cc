@@ -40,7 +40,7 @@ CPWindow1::CPWindow1(void) {
     SetVisible(1);
     SetColor(lxT("#000001"));
     SetPopupMenu(NULL);
-    SetTitle(lxT("Picsimlab"));
+    SetTitle(zh::Tr("PICSimLab 简体中文版"));
     SetOverrideRedirect(0);
     SetDragAcceptFiles(true);
     EvOnCreate = EVONCREATE & CPWindow1::_EvOnCreate;
@@ -71,7 +71,7 @@ CPWindow1::CPWindow1(void) {
     filedialog1.SetName(lxT("filedialog1"));
     filedialog1.SetTag(0);
     filedialog1.SetFileName(lxT("untitled.hex"));
-    filedialog1.SetFilter(lxT("Hex Files (*.hex)|*.hex;*.HEX"));
+    filedialog1.SetFilter(zh::Tr("Hex 固件文件 (*.hex)|*.hex;*.HEX"));
     filedialog1.SetType(129);
     filedialog1.EvOnClose = EVONCLOSE & CPWindow1::filedialog1_EvOnClose;
     CreateChild(&filedialog1);
@@ -104,9 +104,9 @@ CPWindow1::CPWindow1(void) {
     combo1.SetClass(lxT("CCombo"));
     combo1.SetName(lxT("combo1"));
     combo1.SetTag(0);
-    combo1.SetX(84);
+    combo1.SetX(92);
     combo1.SetY(6);
-    combo1.SetWidth(83);
+    combo1.SetWidth(75);
     combo1.SetHeight(25);
     combo1.SetHint(lxT(""));
     combo1.SetEnable(1);
@@ -125,14 +125,14 @@ CPWindow1::CPWindow1(void) {
     label1.SetTag(0);
     label1.SetX(6);
     label1.SetY(10);
-    label1.SetWidth(73);
+    label1.SetWidth(84);
     label1.SetHeight(21);
     label1.SetHint(lxT(""));
     label1.SetEnable(1);
     label1.SetVisible(1);
     label1.SetColor(lxT("#000001"));
     label1.SetPopupMenu(NULL);
-    label1.SetText(lxT("Clk(MHz)"));
+    label1.SetText(zh::Tr("时钟(MHz)"));
     label1.SetAlign(1);
     CreateChild(&label1);
     // label2
@@ -142,14 +142,14 @@ CPWindow1::CPWindow1(void) {
     label2.SetTag(0);
     label2.SetX(6);
     label2.SetY(38);
-    label2.SetWidth(76);
+    label2.SetWidth(84);
     label2.SetHeight(21);
     label2.SetHint(lxT(""));
     label2.SetEnable(1);
     label2.SetVisible(1);
     label2.SetColor(lxT("#000001"));
     label2.SetPopupMenu(NULL);
-    label2.SetText(lxT("Spd: 1.00x"));
+    label2.SetText(zh::Tr("速度: 1.00x"));
     label2.SetAlign(1);
     CreateChild(&label2);
     // menu1
@@ -157,22 +157,22 @@ CPWindow1::CPWindow1(void) {
     menu1.SetClass(lxT("CMenu"));
     menu1.SetName(lxT("menu1"));
     menu1.SetTag(0);
-    menu1.SetMenuItems(lxT("File,Board,Microcontroller,Modules,Tools,Code,Help,"));
+    menu1.SetMenuItems(zh::Tr("文件,开发板,微控制器,模块,工具,代码,帮助,"));
     CreateChild(&menu1);
     // menu1_File
     menu1_File.SetFOwner(this);
     menu1_File.SetClass(lxT("CPMenu"));
     menu1_File.SetName(lxT("menu1_File"));
     menu1_File.SetTag(0);
-    menu1_File.SetText(lxT("File"));
-    menu1_File.SetMenuItems(lxT("Load Hex,Reload Last,Configure,Save Workspace,Load Workspace,Load Board Demo,Exit,"));
+    menu1_File.SetText(zh::Tr("文件"));
+    menu1_File.SetMenuItems(zh::Tr("加载 Hex 固件,重新加载上次固件,参数配置,保存工作区,加载工作区,加载开发板示例,退出,"));
     menu1.CreateChild(&menu1_File);
     // menu1_Board
     menu1_Board.SetFOwner(this);
     menu1_Board.SetClass(lxT("CPMenu"));
     menu1_Board.SetName(lxT("menu1_Board"));
     menu1_Board.SetTag(0);
-    menu1_Board.SetText(lxT("Board"));
+    menu1_Board.SetText(zh::Tr("开发板"));
     menu1_Board.SetMenuItems(lxT(""));
     menu1.CreateChild(&menu1_Board);
     // menu1_Microcontroller
@@ -180,7 +180,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Microcontroller.SetClass(lxT("CPMenu"));
     menu1_Microcontroller.SetName(lxT("menu1_Microcontroller"));
     menu1_Microcontroller.SetTag(0);
-    menu1_Microcontroller.SetText(lxT("Microcontroller"));
+    menu1_Microcontroller.SetText(zh::Tr("微控制器"));
     menu1_Microcontroller.SetMenuItems(lxT(""));
     menu1.CreateChild(&menu1_Microcontroller);
     // menu1_Modules
@@ -188,41 +188,40 @@ CPWindow1::CPWindow1(void) {
     menu1_Modules.SetClass(lxT("CPMenu"));
     menu1_Modules.SetName(lxT("menu1_Modules"));
     menu1_Modules.SetTag(0);
-    menu1_Modules.SetText(lxT("Modules"));
-    menu1_Modules.SetMenuItems(lxT("Oscilloscope,Spare parts,"));
+    menu1_Modules.SetText(zh::Tr("模块"));
+    menu1_Modules.SetMenuItems(zh::Tr("示波器,外设元件 (Spare parts),"));
     menu1.CreateChild(&menu1_Modules);
     // menu1_Tools
     menu1_Tools.SetFOwner(this);
     menu1_Tools.SetClass(lxT("CPMenu"));
     menu1_Tools.SetName(lxT("menu1_Tools"));
     menu1_Tools.SetTag(0);
-    menu1_Tools.SetText(lxT("Tools"));
+    menu1_Tools.SetText(zh::Tr("工具"));
     menu1_Tools.SetMenuItems(
-        lxT("Serial Term,Serial Remote Tank,Esp8266 Modem Simulator,Arduino Bootloader,MPLABX Debugger Plugin,Pin "
-            "Viewer,"));
+        zh::Tr("串口终端,串口远程水箱,Esp8266 模组仿真,Arduino 引导程序,MPLABX 调试插件,引脚查看器,"));
     menu1.CreateChild(&menu1_Tools);
     // menu1_Code
     menu1_Code.SetFOwner(this);
     menu1_Code.SetClass(lxT("CPMenu"));
     menu1_Code.SetName(lxT("menu1_Code"));
     menu1_Code.SetTag(0);
-    menu1_Code.SetText(lxT("Code"));
-    menu1_Code.SetMenuItems(lxT("Project Wizard,Open Active Project,Open Active Project Dir,"));
+    menu1_Code.SetText(zh::Tr("代码"));
+    menu1_Code.SetMenuItems(zh::Tr("工程向导,打开当前工程,打开当前工程目录,"));
     menu1.CreateChild(&menu1_Code);
     // menu1_Help
     menu1_Help.SetFOwner(this);
     menu1_Help.SetClass(lxT("CPMenu"));
     menu1_Help.SetName(lxT("menu1_Help"));
     menu1_Help.SetTag(0);
-    menu1_Help.SetText(lxT("Help"));
-    menu1_Help.SetMenuItems(lxT("Contents,Board,Examples,About Board,About PICSimLab,Check for Update,"));
+    menu1_Help.SetText(zh::Tr("帮助"));
+    menu1_Help.SetMenuItems(zh::Tr("帮助目录,开发板说明,示例列表,关于当前开发板,关于 PICSimLab,检查更新,"));
     menu1.CreateChild(&menu1_Help);
     // menu1_File_LoadHex
     menu1_File_LoadHex.SetFOwner(this);
     menu1_File_LoadHex.SetClass(lxT("CItemMenu"));
     menu1_File_LoadHex.SetName(lxT("menu1_File_LoadHex"));
     menu1_File_LoadHex.SetTag(0);
-    menu1_File_LoadHex.SetText(lxT("Load Hex"));
+    menu1_File_LoadHex.SetText(zh::Tr("加载 Hex 固件"));
     menu1_File_LoadHex.SetEnable(1);
     menu1_File_LoadHex.SetSubMenu(NULL);
     menu1_File_LoadHex.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_File_LoadHex_EvMenuActive;
@@ -232,7 +231,7 @@ CPWindow1::CPWindow1(void) {
     menu1_File_ReloadLast.SetClass(lxT("CItemMenu"));
     menu1_File_ReloadLast.SetName(lxT("menu1_File_ReloadLast"));
     menu1_File_ReloadLast.SetTag(0);
-    menu1_File_ReloadLast.SetText(lxT("Reload Last"));
+    menu1_File_ReloadLast.SetText(zh::Tr("重新加载上次固件"));
     menu1_File_ReloadLast.SetEnable(0);
     menu1_File_ReloadLast.SetSubMenu(NULL);
     menu1_File_ReloadLast.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_File_ReloadLast_EvMenuActive;
@@ -242,7 +241,7 @@ CPWindow1::CPWindow1(void) {
     menu1_File_SaveHex.SetClass(lxT("CItemMenu"));
     menu1_File_SaveHex.SetName(lxT("menu1_File_SaveHex"));
     menu1_File_SaveHex.SetTag(0);
-    menu1_File_SaveHex.SetText(lxT("Save Hex"));
+    menu1_File_SaveHex.SetText(zh::Tr("保存 Hex 固件"));
     menu1_File_SaveHex.SetEnable(1);
     menu1_File_SaveHex.SetSubMenu(NULL);
     menu1_File_SaveHex.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_File_SaveHex_EvMenuActive;
@@ -252,7 +251,7 @@ CPWindow1::CPWindow1(void) {
     menu1_File_Configure.SetClass(lxT("CItemMenu"));
     menu1_File_Configure.SetName(lxT("menu1_File_Configure"));
     menu1_File_Configure.SetTag(0);
-    menu1_File_Configure.SetText(lxT("Configure"));
+    menu1_File_Configure.SetText(zh::Tr("参数配置"));
     menu1_File_Configure.SetEnable(1);
     menu1_File_Configure.SetSubMenu(NULL);
     menu1_File_Configure.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_File_Configure_EvMenuActive;
@@ -262,7 +261,7 @@ CPWindow1::CPWindow1(void) {
     menu1_File_SaveWorkspace.SetClass(lxT("CItemMenu"));
     menu1_File_SaveWorkspace.SetName(lxT("menu1_File_SaveWorkspace"));
     menu1_File_SaveWorkspace.SetTag(0);
-    menu1_File_SaveWorkspace.SetText(lxT("Save Workspace"));
+    menu1_File_SaveWorkspace.SetText(zh::Tr("保存工作区"));
     menu1_File_SaveWorkspace.SetEnable(1);
     menu1_File_SaveWorkspace.SetSubMenu(NULL);
     menu1_File_SaveWorkspace.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_File_SaveWorkspace_EvMenuActive;
@@ -272,7 +271,7 @@ CPWindow1::CPWindow1(void) {
     menu1_File_LoadWorkspace.SetClass(lxT("CItemMenu"));
     menu1_File_LoadWorkspace.SetName(lxT("menu1_File_LoadWorkspace"));
     menu1_File_LoadWorkspace.SetTag(0);
-    menu1_File_LoadWorkspace.SetText(lxT("Load Workspace"));
+    menu1_File_LoadWorkspace.SetText(zh::Tr("加载工作区"));
     menu1_File_LoadWorkspace.SetEnable(1);
     menu1_File_LoadWorkspace.SetSubMenu(NULL);
     menu1_File_LoadWorkspace.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_File_LoadWorkspace_EvMenuActive;
@@ -282,7 +281,7 @@ CPWindow1::CPWindow1(void) {
     menu1_File_LoadBoardDemo.SetClass(lxT("CItemMenu"));
     menu1_File_LoadBoardDemo.SetName(lxT("menu1_File_LoadBoardDemo"));
     menu1_File_LoadBoardDemo.SetTag(0);
-    menu1_File_LoadBoardDemo.SetText(lxT("Load Board Demo"));
+    menu1_File_LoadBoardDemo.SetText(zh::Tr("加载开发板示例"));
     menu1_File_LoadBoardDemo.SetEnable(1);
     menu1_File_LoadBoardDemo.SetSubMenu(NULL);
     menu1_File_LoadBoardDemo.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_File_LoadBoardDemo_EvMenuActive;
@@ -292,7 +291,7 @@ CPWindow1::CPWindow1(void) {
     menu1_File_Exit.SetClass(lxT("CItemMenu"));
     menu1_File_Exit.SetName(lxT("menu1_File_Exit"));
     menu1_File_Exit.SetTag(0);
-    menu1_File_Exit.SetText(lxT("Exit"));
+    menu1_File_Exit.SetText(zh::Tr("退出"));
     menu1_File_Exit.SetEnable(1);
     menu1_File_Exit.SetSubMenu(NULL);
     menu1_File_Exit.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_File_Exit_EvMenuActive;
@@ -302,7 +301,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Modules_Oscilloscope.SetClass(lxT("CItemMenu"));
     menu1_Modules_Oscilloscope.SetName(lxT("menu1_Modules_Oscilloscope"));
     menu1_Modules_Oscilloscope.SetTag(0);
-    menu1_Modules_Oscilloscope.SetText(lxT("Oscilloscope"));
+    menu1_Modules_Oscilloscope.SetText(zh::Tr("示波器"));
     menu1_Modules_Oscilloscope.SetEnable(1);
     menu1_Modules_Oscilloscope.SetSubMenu(NULL);
     menu1_Modules_Oscilloscope.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Modules_Oscilloscope_EvMenuActive;
@@ -312,7 +311,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Modules_Spareparts.SetClass(lxT("CItemMenu"));
     menu1_Modules_Spareparts.SetName(lxT("menu1_Modules_Spareparts"));
     menu1_Modules_Spareparts.SetTag(0);
-    menu1_Modules_Spareparts.SetText(lxT("Spare parts"));
+    menu1_Modules_Spareparts.SetText(zh::Tr("外设元件 (Spare parts)"));
     menu1_Modules_Spareparts.SetEnable(1);
     menu1_Modules_Spareparts.SetSubMenu(NULL);
     menu1_Modules_Spareparts.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Modules_Spareparts_EvMenuActive;
@@ -322,7 +321,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Tools_SerialTerm.SetClass(lxT("CItemMenu"));
     menu1_Tools_SerialTerm.SetName(lxT("menu1_Tools_SerialTerm"));
     menu1_Tools_SerialTerm.SetTag(0);
-    menu1_Tools_SerialTerm.SetText(lxT("Serial Terminal"));
+    menu1_Tools_SerialTerm.SetText(zh::Tr("串口终端"));
     menu1_Tools_SerialTerm.SetEnable(1);
     menu1_Tools_SerialTerm.SetSubMenu(NULL);
     menu1_Tools_SerialTerm.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Tools_SerialTerm_EvMenuActive;
@@ -332,7 +331,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Tools_SerialRemoteTank.SetClass(lxT("CItemMenu"));
     menu1_Tools_SerialRemoteTank.SetName(lxT("menu1_Tools_SerialRemoteTank"));
     menu1_Tools_SerialRemoteTank.SetTag(0);
-    menu1_Tools_SerialRemoteTank.SetText(lxT("Serial Remote Tank"));
+    menu1_Tools_SerialRemoteTank.SetText(zh::Tr("串口远程水箱"));
     menu1_Tools_SerialRemoteTank.SetEnable(1);
     menu1_Tools_SerialRemoteTank.SetSubMenu(NULL);
     menu1_Tools_SerialRemoteTank.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Tools_SerialRemoteTank_EvMenuActive;
@@ -342,7 +341,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Tools_Esp8266ModemSimulator.SetClass(lxT("CItemMenu"));
     menu1_Tools_Esp8266ModemSimulator.SetName(lxT("menu1_Tools_Esp8266ModemSimulator"));
     menu1_Tools_Esp8266ModemSimulator.SetTag(0);
-    menu1_Tools_Esp8266ModemSimulator.SetText(lxT("Esp8266 Modem Simulator"));
+    menu1_Tools_Esp8266ModemSimulator.SetText(zh::Tr("Esp8266 模组仿真"));
     menu1_Tools_Esp8266ModemSimulator.SetEnable(1);
     menu1_Tools_Esp8266ModemSimulator.SetSubMenu(NULL);
     menu1_Tools_Esp8266ModemSimulator.EvMenuActive =
@@ -353,7 +352,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Tools_ArduinoBootloader.SetClass(lxT("CItemMenu"));
     menu1_Tools_ArduinoBootloader.SetName(lxT("menu1_Tools_ArduinoBootloader"));
     menu1_Tools_ArduinoBootloader.SetTag(0);
-    menu1_Tools_ArduinoBootloader.SetText(lxT("Arduino Bootloader"));
+    menu1_Tools_ArduinoBootloader.SetText(zh::Tr("Arduino 引导程序"));
     menu1_Tools_ArduinoBootloader.SetEnable(1);
     menu1_Tools_ArduinoBootloader.SetSubMenu(NULL);
     menu1_Tools_ArduinoBootloader.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Tools_ArduinoBootloader_EvMenuActive;
@@ -363,7 +362,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Tools_MPLABXDebuggerPlugin.SetClass(lxT("CItemMenu"));
     menu1_Tools_MPLABXDebuggerPlugin.SetName(lxT("menu1_Tools_MPLABXDebuggerPlugin"));
     menu1_Tools_MPLABXDebuggerPlugin.SetTag(0);
-    menu1_Tools_MPLABXDebuggerPlugin.SetText(lxT("MPLABX Debugger Plugin"));
+    menu1_Tools_MPLABXDebuggerPlugin.SetText(zh::Tr("MPLABX 调试插件"));
     menu1_Tools_MPLABXDebuggerPlugin.SetEnable(1);
     menu1_Tools_MPLABXDebuggerPlugin.SetSubMenu(NULL);
     menu1_Tools_MPLABXDebuggerPlugin.EvMenuActive =
@@ -374,7 +373,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Tools_PinViewer.SetClass(lxT("CItemMenu"));
     menu1_Tools_PinViewer.SetName(lxT("menu1_Tools_PinViewer"));
     menu1_Tools_PinViewer.SetTag(0);
-    menu1_Tools_PinViewer.SetText(lxT("Pin Viewer"));
+    menu1_Tools_PinViewer.SetText(zh::Tr("引脚查看器"));
     menu1_Tools_PinViewer.SetEnable(1);
     menu1_Tools_PinViewer.SetSubMenu(NULL);
     menu1_Tools_PinViewer.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Tools_PinViewer_EvMenuActive;
@@ -384,7 +383,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Code_Project_Wizard.SetClass(lxT("CItemMenu"));
     menu1_Code_Project_Wizard.SetName(lxT("menu1_Code_Project_Wizard"));
     menu1_Code_Project_Wizard.SetTag(0);
-    menu1_Code_Project_Wizard.SetText(lxT("Project Wizard"));
+    menu1_Code_Project_Wizard.SetText(zh::Tr("工程向导"));
     menu1_Code_Project_Wizard.SetEnable(1);
     menu1_Code_Project_Wizard.SetSubMenu(NULL);
     menu1_Code_Project_Wizard.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Code_Project_Wizard_EvMenuActive;
@@ -394,7 +393,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Code_Open_Active_Project.SetClass(lxT("CItemMenu"));
     menu1_Code_Open_Active_Project.SetName(lxT("menu1_Code_Open_Active_Project"));
     menu1_Code_Open_Active_Project.SetTag(0);
-    menu1_Code_Open_Active_Project.SetText(lxT("Open Active Project"));
+    menu1_Code_Open_Active_Project.SetText(zh::Tr("打开当前工程"));
     menu1_Code_Open_Active_Project.SetEnable(1);
     menu1_Code_Open_Active_Project.SetSubMenu(NULL);
     menu1_Code_Open_Active_Project.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Code_Open_Active_Project_EvMenuActive;
@@ -404,7 +403,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Code_Open_Active_Project_Dir.SetClass(lxT("CItemMenu"));
     menu1_Code_Open_Active_Project_Dir.SetName(lxT("menu1_Code_Open_Active_Project_Dir"));
     menu1_Code_Open_Active_Project_Dir.SetTag(0);
-    menu1_Code_Open_Active_Project_Dir.SetText(lxT("Open Active Project Dir"));
+    menu1_Code_Open_Active_Project_Dir.SetText(zh::Tr("打开当前工程目录"));
     menu1_Code_Open_Active_Project_Dir.SetEnable(1);
     menu1_Code_Open_Active_Project_Dir.SetSubMenu(NULL);
     menu1_Code_Open_Active_Project_Dir.EvMenuActive =
@@ -415,7 +414,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Help_Contents.SetClass(lxT("CItemMenu"));
     menu1_Help_Contents.SetName(lxT("menu1_Help_Contents"));
     menu1_Help_Contents.SetTag(0);
-    menu1_Help_Contents.SetText(lxT("Contents"));
+    menu1_Help_Contents.SetText(zh::Tr("帮助目录"));
     menu1_Help_Contents.SetEnable(1);
     menu1_Help_Contents.SetSubMenu(NULL);
     menu1_Help_Contents.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Help_Contents_EvMenuActive;
@@ -425,7 +424,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Help_Board.SetClass(lxT("CItemMenu"));
     menu1_Help_Board.SetName(lxT("menu1_Help_Board"));
     menu1_Help_Board.SetTag(0);
-    menu1_Help_Board.SetText(lxT("Board"));
+    menu1_Help_Board.SetText(zh::Tr("开发板说明"));
     menu1_Help_Board.SetEnable(1);
     menu1_Help_Board.SetSubMenu(NULL);
     menu1_Help_Board.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Help_Board_EvMenuActive;
@@ -435,7 +434,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Help_Examples.SetClass(lxT("CItemMenu"));
     menu1_Help_Examples.SetName(lxT("menu1_Help_Examples"));
     menu1_Help_Examples.SetTag(0);
-    menu1_Help_Examples.SetText(lxT("Examples"));
+    menu1_Help_Examples.SetText(zh::Tr("示例列表"));
     menu1_Help_Examples.SetEnable(1);
     menu1_Help_Examples.SetSubMenu(NULL);
     menu1_Help_Examples.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Help_Examples_EvMenuActive;
@@ -445,7 +444,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Help_About_Board.SetClass(lxT("CItemMenu"));
     menu1_Help_About_Board.SetName(lxT("menu1_Help_About_Board"));
     menu1_Help_About_Board.SetTag(0);
-    menu1_Help_About_Board.SetText(lxT("About Board"));
+    menu1_Help_About_Board.SetText(zh::Tr("关于当前开发板"));
     menu1_Help_About_Board.SetEnable(1);
     menu1_Help_About_Board.SetSubMenu(NULL);
     menu1_Help_About_Board.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Help_About_Board_EvMenuActive;
@@ -455,7 +454,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Help_About_PICSimLab.SetClass(lxT("CItemMenu"));
     menu1_Help_About_PICSimLab.SetName(lxT("menu1_Help_About_PICSimLab"));
     menu1_Help_About_PICSimLab.SetTag(0);
-    menu1_Help_About_PICSimLab.SetText(lxT("About PICSimLab"));
+    menu1_Help_About_PICSimLab.SetText(zh::Tr("关于 PICSimLab"));
     menu1_Help_About_PICSimLab.SetEnable(1);
     menu1_Help_About_PICSimLab.SetSubMenu(NULL);
     menu1_Help_About_PICSimLab.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Help_About_PICSimLab_EvMenuActive;
@@ -465,7 +464,7 @@ CPWindow1::CPWindow1(void) {
     menu1_Help_Check_for_Update.SetClass(lxT("CItemMenu"));
     menu1_Help_Check_for_Update.SetName(lxT("menu1_Help_Check_for_Update"));
     menu1_Help_Check_for_Update.SetTag(0);
-    menu1_Help_Check_for_Update.SetText(lxT("Check for Update"));
+    menu1_Help_Check_for_Update.SetText(zh::Tr("检查更新"));
     menu1_Help_Check_for_Update.SetEnable(1);
     menu1_Help_Check_for_Update.SetSubMenu(NULL);
     menu1_Help_Check_for_Update.EvMenuActive = EVMENUACTIVE & CPWindow1::menu1_Help_Check_for_Update_EvMenuActive;
@@ -482,16 +481,16 @@ CPWindow1::CPWindow1(void) {
     togglebutton1.SetClass(lxT("CToggleButton"));
     togglebutton1.SetName(lxT("togglebutton1"));
     togglebutton1.SetTag(0);
-    togglebutton1.SetX(84);
+    togglebutton1.SetX(92);
     togglebutton1.SetY(34);
-    togglebutton1.SetWidth(83);
+    togglebutton1.SetWidth(75);
     togglebutton1.SetHeight(27);
     togglebutton1.SetHint(lxT(""));
     togglebutton1.SetEnable(1);
     togglebutton1.SetVisible(1);
     togglebutton1.SetColor(lxT("#000001"));
     togglebutton1.SetPopupMenu(NULL);
-    togglebutton1.SetText(lxT("Debug"));
+    togglebutton1.SetText(zh::Tr("调试"));
     togglebutton1.SetCheck(0);
     togglebutton1.EvOnToggleButton = EVONTOGGLEBUTTON & CPWindow1::togglebutton1_EvOnToggleButton;
     CreateChild(&togglebutton1);
@@ -501,7 +500,7 @@ CPWindow1::CPWindow1(void) {
     filedialog2.SetName(lxT("filedialog2"));
     filedialog2.SetTag(0);
     filedialog2.SetFileName(lxT("untitled.pzw"));
-    filedialog2.SetFilter(lxT("PICSimLab Workspace (*.pzw)|*.pzw"));
+    filedialog2.SetFilter(zh::Tr("PICSimLab 工作区 (*.pzw)|*.pzw"));
     filedialog2.SetType(129);
     filedialog2.EvOnClose = EVONCLOSE & CPWindow1::filedialog2_EvOnClose;
     CreateChild(&filedialog2);

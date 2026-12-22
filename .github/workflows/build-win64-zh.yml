@@ -1,0 +1,110 @@
+name: Build PICSimLab zh_CN (Win64)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-win64:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MinGW-w64 cross-compile toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            make wget unzip zip ccache \
+            mingw-w64-common mingw-w64-x86-64-dev \
+            gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64
+
+      - name: Download upstream Windows 64-bit dev kit
+        run: |
+          set -euo pipefail
+          DEV_URL="https://github.com/lcgamboa/picsimlab/releases/download/latestbuild/PICSimLab_0.9.3_261220_w64-dev.zip"
+          wget -q --show-progress -O /tmp/w64-dev.zip "${DEV_URL}"
+          unzip -q -o /tmp/w64-dev.zip -d "${GITHUB_WORKSPACE}"
+          if [ ! -d "dev_w64" ] || [ ! -d "picsimlab_win64" ]; then
+            echo "Unexpected archive layout:"
+            ls -la "${GITHUB_WORKSPACE}"
+            exit 1
+          fi
+          ls -la dev_w64 picsimlab_win64
+
+      - name: Copy MinGW runtime DLLs
+        run: |
+          set -euo pipefail
+          for dll in libgcc_s_seh-1.dll libstdc++-6.dll libwinpthread-1.dll; do
+            src="$(x86_64-w64-mingw32-g++ -print-file-name="${dll}")"
+            if [ ! -f "${src}" ]; then
+              src="$(find /usr/lib/gcc/x86_64-w64-mingw32 /usr/x86_64-w64-mingw32 -name "${dll}" 2>/dev/null | head -n 1 || true)"
+            fi
+            if [ -n "${src}" ] && [ -f "${src}" ]; then
+              cp -vf "${src}" picsimlab_win64/
+            else
+              echo "Warning: ${dll} not found via MinGW toolchain"
+            fi
+          done
+
+      - name: Cross-compile picsimlab.exe (zh_CN)
+        run: |
+          set -euo pipefail
+          make -C src clean
+          make -C src CXX="ccache x86_64-w64-mingw32-g++" FILE=Makefile.cross -j"$(nproc)" PKG='"ZH_CN"' all
+          ls -lh picsimlab_win64/picsimlab.exe
+
+      - name: Package portable Win64 zip
+        run: |
+          set -euo pipefail
+          rm -rf picsimlab_win64/share
+          cp -r share picsimlab_win64/
+          rm -rf picsimlab_win64/share/docs
+          cp -f COPYING README_ZH.md picsimlab_win64/
+          mkdir -p dist
+          zip -r -q "dist/PICSimLab_0.9.3_zh_CN_win64.zip" picsimlab_win64/
+          ls -lh dist/PICSimLab_0.9.3_zh_CN_win64.zip
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PICSimLab_0.9.3_zh_CN_win64
+          path: dist/PICSimLab_0.9.3_zh_CN_win64.zip
+
+      - name: Publish GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/PICSimLab_0.9.3_zh_CN_win64.zip
+          name: "PICSimLab 0.9.3 简体中文版 (${{ github.ref_name }})"
+          body: |
+            ## PICSimLab 0.9.3 简体中文版（Windows 64 位绿色免安装）
+
+            基于上游开源项目 [lcgamboa/picsimlab](https://github.com/lcgamboa/picsimlab)（`0.9.3`，GPL-2.0 协议）制作的简体中文汉化分支。
+
+            ### 汉化特点
+            - **界面全面汉化**：主窗口、示波器、参数配置、工程向导、外设元件窗口（Spare parts）、虚拟串口终端、QEMU 参数配置、状态栏与提示弹窗均采用 UTF-8 简体中文。
+            - **外设元件中英双语**：如 `OLED 屏 (LCD ssd1306)`、`直流电机 (DC Motor)`、`旋转编码器 (Encoder)`，方便新手识别又保留原型号便于检索资料。
+            - **100% 兼容上游工程**：只修改界面显示文字，不改变内部控件 ID、元件标识与 `.pzw` / `.pcf` 工程格式，可与官方英文版无缝互通。
+
+            ### 使用说明
+            1. 下载下方 `PICSimLab_0.9.3_zh_CN_win64.zip` 并解压到**纯英文路径**（例如 `C:\Tools\PICSimLab_zh`）。
+            2. 双击运行 `picsimlab_win64\picsimlab.exe`。
+            3. 模拟 ESP32-DevKitC 时，用 ESP-IDF 编译并打包合并镜像：
+               ```powershell
+               idf.py merge-bin -o build/merged-flash.bin --fill-flash-size 4MB
+               ```
+               然后在菜单 `文件 -> 加载 Bin 固件` 加载即可；在 `模块 -> 外设元件 (Spare parts)` 中添加 OLED、电机、编码器等外设。
+
+            ### 开源协议与致谢
+            - 原作者：Luis Claudio Gambôa Lopes（`<lcgamboa@yahoo.com>`）
+            - 上游仓库：<https://github.com/lcgamboa/picsimlab>
+            - 许可证：GNU GPL v2（详见包内 `COPYING`）
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

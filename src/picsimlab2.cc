@@ -25,6 +25,7 @@
 
 // Help window
 
+#include "i18n_zh.h"
 #include "picsimlab2.h"
 #include "picsimlab2_d.cc"
 

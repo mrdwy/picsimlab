@@ -12,7 +12,7 @@ CPWindow3::CPWindow3(void) {
     SetEnable(1);
     SetVisible(0);
     SetPopupMenu(NULL);
-    SetTitle(lxT("PICSimLab - Configuration"));
+    SetTitle(zh::Tr("PICSimLab - 参数配置"));
     SetOverrideRedirect(0);
     EvOnCreate = EVONCREATE & CPWindow3::_EvOnCreate;
     EvOnShow = EVONSHOW & CPWindow3::_EvOnShow;
@@ -21,15 +21,15 @@ CPWindow3::CPWindow3(void) {
     label1.SetClass(lxT("CLabel"));
     label1.SetName(lxT("label1"));
     label1.SetTag(0);
-    label1.SetX(51);
+    label1.SetX(20);
     label1.SetY(44);
-    label1.SetWidth(87);
+    label1.SetWidth(120);
     label1.SetHeight(20);
     label1.SetHint(lxT(""));
     label1.SetEnable(1);
     label1.SetVisible(1);
     label1.SetPopupMenu(NULL);
-    label1.SetText(lxT("HWSerial Port:"));
+    label1.SetText(zh::Tr("硬件串口:"));
     label1.SetAlign(1);
     CreateChild(&label1);
     // label2
@@ -37,15 +37,15 @@ CPWindow3::CPWindow3(void) {
     label2.SetClass(lxT("CLabel"));
     label2.SetName(lxT("label2"));
     label2.SetTag(0);
-    label2.SetX(56);
+    label2.SetX(20);
     label2.SetY(240);
-    label2.SetWidth(82);
+    label2.SetWidth(120);
     label2.SetHeight(20);
     label2.SetHint(lxT(""));
     label2.SetEnable(1);
     label2.SetVisible(1);
     label2.SetPopupMenu(NULL);
-    label2.SetText(lxT("Prog. Port:"));
+    label2.SetText(zh::Tr("烧录串口:"));
     label2.SetAlign(1);
     CreateChild(&label2);
     // button1
@@ -62,7 +62,7 @@ CPWindow3::CPWindow3(void) {
     button1.SetVisible(1);
     button1.SetPopupMenu(NULL);
     button1.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow3::button1_EvMouseButtonClick;
-    button1.SetText(lxT("Save"));
+    button1.SetText(zh::Tr("保存"));
     CreateChild(&button1);
     // combo1
     combo1.SetFOwner(this);
@@ -103,15 +103,15 @@ CPWindow3::CPWindow3(void) {
     label3.SetClass(lxT("CLabel"));
     label3.SetName(lxT("label3"));
     label3.SetTag(0);
-    label3.SetX(61);
+    label3.SetX(20);
     label3.SetY(123);
-    label3.SetWidth(77);
+    label3.SetWidth(120);
     label3.SetHeight(20);
     label3.SetHint(lxT(""));
     label3.SetEnable(1);
     label3.SetVisible(1);
     label3.SetPopupMenu(NULL);
-    label3.SetText(lxT("AVR DBG:"));
+    label3.SetText(zh::Tr("AVR 调试器:"));
     label3.SetAlign(1);
     CreateChild(&label3);
     // combo3
@@ -136,15 +136,15 @@ CPWindow3::CPWindow3(void) {
     label4.SetClass(lxT("CLabel"));
     label4.SetName(lxT("label4"));
     label4.SetTag(0);
-    label4.SetX(31);
+    label4.SetX(20);
     label4.SetY(83);
-    label4.SetWidth(109);
+    label4.SetWidth(120);
     label4.SetHeight(20);
     label4.SetHint(lxT(""));
     label4.SetEnable(1);
     label4.SetVisible(1);
     label4.SetPopupMenu(NULL);
-    label4.SetText(lxT("DBG TCP Port:"));
+    label4.SetText(zh::Tr("调试 TCP 端口:"));
     label4.SetAlign(1);
     CreateChild(&label4);
     // spin1
@@ -186,15 +186,15 @@ CPWindow3::CPWindow3(void) {
     label5.SetClass(lxT("CLabel"));
     label5.SetName(lxT("label5"));
     label5.SetTag(0);
-    label5.SetX(25);
+    label5.SetX(20);
     label5.SetY(164);
-    label5.SetWidth(116);
+    label5.SetWidth(120);
     label5.SetHeight(20);
     label5.SetHint(lxT(""));
     label5.SetEnable(1);
     label5.SetVisible(1);
     label5.SetPopupMenu(NULL);
-    label5.SetText(lxT("Remote C. Port:"));
+    label5.SetText(zh::Tr("远程控制端口:"));
     label5.SetAlign(1);
     CreateChild(&label5);
     // button2
@@ -211,7 +211,7 @@ CPWindow3::CPWindow3(void) {
     button2.SetVisible(1);
     button2.SetPopupMenu(NULL);
     button2.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow3::button2_EvMouseButtonClick;
-    button2.SetText(lxT("Cancel"));
+    button2.SetText(zh::Tr("取消"));
     CreateChild(&button2);
     // button3
     button3.SetFOwner(this);
@@ -228,7 +228,7 @@ CPWindow3::CPWindow3(void) {
     button3.SetColor(lxT("#000001"));
     button3.SetPopupMenu(NULL);
     button3.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow3::button3_EvMouseButtonClick;
-    button3.SetText(lxT("Open Configuration Dir"));
+    button3.SetText(zh::Tr("打开配置目录"));
     CreateChild(&button3);
     // checkbox1
     checkbox1.SetFOwner(this);
@@ -243,7 +243,7 @@ CPWindow3::CPWindow3(void) {
     checkbox1.SetEnable(1);
     checkbox1.SetVisible(1);
     checkbox1.SetPopupMenu(NULL);
-    checkbox1.SetText(lxT("DTR/RTS Reset"));
+    checkbox1.SetText(zh::Tr("DTR/RTS 复位"));
     checkbox1.SetCheck(0);
     CreateChild(&checkbox1);
     // checkbox2
@@ -259,7 +259,7 @@ CPWindow3::CPWindow3(void) {
     checkbox2.SetEnable(1);
     checkbox2.SetVisible(1);
     checkbox2.SetPopupMenu(NULL);
-    checkbox2.SetText(lxT("Check for development version updates"));
+    checkbox2.SetText(zh::Tr("检查开发版更新"));
     checkbox2.SetCheck(0);
     CreateChild(&checkbox2);
     /*#Others*/

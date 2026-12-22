@@ -28,6 +28,7 @@
 // print timer debug info
 // #define TDEBUG
 
+#include "i18n_zh.h"
 #include "picsimlab1.h"
 #include "picsimlab1_d.cc"
 
@@ -295,25 +296,25 @@ void CPWindow1::timer2_EvOnTime(CControl* control) {
 
         switch (PICSimLab.GetCpuState()) {
             case CPU_RUNNING:
-                statusbar1.SetField(0, lxT("Running..."));
+                statusbar1.SetField(0, zh::Tr("运行中..."));
                 break;
             case CPU_STEPPING:
-                statusbar1.SetField(0, lxT("Stepping..."));
+                statusbar1.SetField(0, zh::Tr("单步中..."));
                 break;
             case CPU_HALTED:
-                statusbar1.SetField(0, lxT("Halted!"));
+                statusbar1.SetField(0, zh::Tr("已暂停"));
                 break;
             case CPU_BREAKPOINT:
-                statusbar1.SetField(0, lxT("BreakPoint!"));
+                statusbar1.SetField(0, zh::Tr("命中断点"));
                 break;
             case CPU_POWER_OFF:
-                statusbar1.SetField(0, lxT("Power Off!"));
+                statusbar1.SetField(0, zh::Tr("已断电"));
                 break;
             case CPU_ERROR:
-                statusbar1.SetField(0, lxT("Error!"));
+                statusbar1.SetField(0, zh::Tr("错误!"));
                 break;
             case CPU_WAITING_GDB:
-                statusbar1.SetField(0, lxT("Waiting for GDB..."));
+                statusbar1.SetField(0, zh::Tr("等待 GDB 连接..."));
                 break;
         }
 
@@ -339,7 +340,7 @@ void CPWindow1::timer2_EvOnTime(CControl* control) {
         }
     }
 
-    label2.SetText(lxString::FromUTF8(FloatStrFormat("Spd: %3.2fx", ((float)BASETIMER) / timer1.GetTime())));
+    label2.SetText(lxString::FromUTF8(FloatStrFormat("速度: %3.2fx", ((float)BASETIMER) / timer1.GetTime())));
 
     if (PICSimLab.GetErrorCount()) {
         Message_sz(lxString::FromUTF8(PICSimLab.GetError(0).c_str()), 600, 240);
@@ -971,7 +972,7 @@ void CPWindow1::_EvOnCreate(CControl* control) {
         // load options
         PICSimLab.Configure(home, 0, 1);
     }
-    label1.SetText(lxString::FromUTF8(PICSimLab.GetBoard()->GetClkLabel()));
+    label1.SetText(zh::BoardCtrlText(PICSimLab.GetBoard()->GetClkLabel()));
     if (!PICSimLab.GetBoard()->GetSupportedIDEs().compare("N/A,")) {
         menu1_Code_Project_Wizard.SetEnable(0);
         menu1_Code_Open_Active_Project.SetEnable(0);
@@ -1269,7 +1270,7 @@ void CPWindow1::filedialog1_EvOnClose(int retId) {
     if (retId && (filedialog1.GetType() == (lxFD_SAVE | lxFD_CHANGE_DIR))) {
         if (PICSimLab.GetBoard()->MDumpMemory((const char*)filedialog1.GetFileName().utf8_str())) {
             PICSimLab.RegisterError(
-                "PICSimLab", std::string("Error saving file: ") + (const char*)filedialog1.GetFileName().utf8_str());
+                "PICSimLab", std::string("保存文件失败: ") + (const char*)filedialog1.GetFileName().utf8_str());
         }
 #ifdef __EMSCRIPTEN__
         EM_ASM_(
@@ -1330,23 +1331,22 @@ void CPWindow1::menu1_Help_Board_EvMenuActive(CControl* control) {
 }
 
 void CPWindow1::menu1_Help_About_Board_EvMenuActive(CControl* control) {
-    Message_sz(lxString::FromUTF8("Board ") + lxString::FromUTF8(PICSimLab.GetBoard()->GetName() + "\nDeveloped by ") +
-                   lxString::FromUTF8(PICSimLab.GetBoard()->GetAboutInfo().c_str()),
+    Message_sz(lxString::FromUTF8("开发板: " + PICSimLab.GetBoard()->GetName() + "\n开发者: " +
+                                  PICSimLab.GetBoard()->GetAboutInfo()),
                400, 200);
 }
 
 void CPWindow1::menu1_Help_About_PICSimLab_EvMenuActive(CControl* control) {
-    char stemp[300];
-    snprintf(stemp, 299,
-             "Developed by L.C. Gamboa\n "
-             "<lcgamboa@yahoo.com>\n "
-             "Version: %s %s %s %s \n\n"
-             "This program comes with absolutely no warranty, \n"
-             "and is distributed under the\n"
-             "GNU General Public License version 2.\n\n"
-             "Official Homepage: <https://github.com/lcgamboa/picsimlab>",
+    char stemp[640];
+    snprintf(stemp, sizeof(stemp),
+             "PICSimLab 简体中文版\n\n"
+             "原作者: L.C. Gamboa <lcgamboa@yahoo.com>\n"
+             "版本: %s %s %s %s\n\n"
+             "本程序不附带任何担保，基于 GNU GPL v2 协议发布。\n"
+             "上游项目: https://github.com/lcgamboa/picsimlab\n"
+             "中文分支: https://github.com/mrdwy/picsimlab",
              _VERSION_, _DATE_, _ARCH_, _PKG_);
-    Message_sz(lxString::FromUTF8(stemp), 500, 280);
+    Message_sz(lxString::FromUTF8(stemp), 520, 280);
 }
 
 void CPWindow1::menu1_Help_Examples_EvMenuActive(CControl* control) {
@@ -1431,7 +1431,7 @@ void CPWindow1::menu1_EvBoard(CControl* control) {
         PICSimLab.EndSimulation(1);
         PICSimLab.Configure(PICSimLab.GetHomePath().c_str());
         PICSimLab.SetNeedResize(1);
-        label1.SetText(lxString::FromUTF8(PICSimLab.GetBoard()->GetClkLabel()));
+        label1.SetText(zh::BoardCtrlText(PICSimLab.GetBoard()->GetClkLabel()));
 
         if (!PICSimLab.GetBoard()->GetSupportedIDEs().compare("N/A,")) {
             menu1_Code_Project_Wizard.SetEnable(0);
@@ -1542,26 +1542,26 @@ void CPWindow1::menu1_File_SaveWorkspace_EvMenuActive(CControl* control) {
 }
 
 void CPWindow1::OnUpdateStatus(const int field, const std::string msg) {
-    Window1.statusbar1.SetField(field, lxString::FromUTF8(msg));
+    Window1.statusbar1.SetField(field, zh::StatusText(msg));
 }
 
 void CPWindow1::OnConfigMenuGUI(const PICSimlabGUIMenu type) {
     switch (type) {
         case GMT_HEX:
-            Window1.menu1_File_LoadHex.SetText(lxT("Load Hex"));
-            Window1.menu1_File_SaveHex.SetText(lxT("Save Hex"));
+            Window1.menu1_File_LoadHex.SetText(zh::Tr("加载 Hex 固件"));
+            Window1.menu1_File_SaveHex.SetText(zh::Tr("保存 Hex 固件"));
             Window1.menu1_File_LoadHex.SetEnable(1);
             Window1.menu1_File_SaveHex.SetEnable(1);
             Window1.filedialog1.SetFileName(lxT("untitled.hex"));
-            Window1.filedialog1.SetFilter(lxT("Hex Files (*.hex)|*.hex;*.HEX"));
+            Window1.filedialog1.SetFilter(zh::Tr("Hex 固件文件 (*.hex)|*.hex;*.HEX"));
             break;
         case GMT_BIN:
-            Window1.menu1_File_LoadHex.SetText(lxT("Load Bin"));
-            Window1.menu1_File_SaveHex.SetText(lxT("Save Bin"));
+            Window1.menu1_File_LoadHex.SetText(zh::Tr("加载 Bin 固件"));
+            Window1.menu1_File_SaveHex.SetText(zh::Tr("保存 Bin 固件"));
             Window1.menu1_File_LoadHex.SetEnable(1);
             Window1.menu1_File_SaveHex.SetEnable(0);
             Window1.filedialog1.SetFileName(lxT("untitled.bin"));
-            Window1.filedialog1.SetFilter(lxT("Bin Files (*.bin)|*.bin;*.BIN"));
+            Window1.filedialog1.SetFilter(zh::Tr("Bin 固件文件 (*.bin)|*.bin;*.BIN"));
             break;
         case GMT_DISABLED:
             Window1.menu1_File_LoadHex.SetEnable(0);
@@ -1782,7 +1782,7 @@ void* CPWindow1::OnUpdateGUI(const int id, const PICSimlabGUIType type, const PI
                         plabel->SetHeight(20);
                         plabel->SetEnable(1);
                         plabel->SetVisible(1);
-                        plabel->SetText(lxString::FromUTF8((text + 1)));
+                        plabel->SetText(zh::BoardCtrlText((text + 1)));
                         plabel->SetAlign(1);
                         Window1.CreateChild(plabel);
                     } else {
@@ -1812,7 +1812,7 @@ void* CPWindow1::OnUpdateGUI(const int id, const PICSimlabGUIType type, const PI
                         blabel->SetHeight(20);
                         blabel->SetEnable(1);
                         blabel->SetVisible(1);
-                        blabel->SetText(lxString::FromUTF8(text));
+                        blabel->SetText(zh::BoardCtrlText(text));
                         blabel->SetAlign(1);
                         Window1.CreateChild(blabel);
                     }
@@ -1864,7 +1864,7 @@ void* CPWindow1::OnUpdateGUI(const int id, const PICSimlabGUIType type, const PI
                     blabel->SetHeight(20);
                     blabel->SetEnable(1);
                     blabel->SetVisible(1);
-                    blabel->SetText(lxString::FromUTF8((const char*)arg));
+                    blabel->SetText(zh::BoardCtrlText((const char*)arg));
                     blabel->SetAlign(1);
                     Window1.CreateChild(blabel);
                 } break;
@@ -1894,7 +1894,7 @@ void* CPWindow1::OnUpdateGUI(const int id, const PICSimlabGUIType type, const PI
                     // label
                     snprintf(name, 128, "b_label%d", id);
                     CLabel* blabel = (CLabel*)Window1.GetChildByName(lxString::FromUTF8(name));
-                    blabel->SetText(lxString::FromUTF8(((const char*)arg)));
+                    blabel->SetText(zh::BoardCtrlText(((const char*)arg)));
                 } break;
                 default:
                     break;
@@ -1914,7 +1914,7 @@ void* CPWindow1::OnUpdateGUI(const int id, const PICSimlabGUIType type, const PI
                     blabel->SetHeight(20);
                     blabel->SetEnable(1);
                     blabel->SetVisible(1);
-                    blabel->SetText(lxString::FromUTF8((const char*)arg));
+                    blabel->SetText(zh::BoardCtrlText((const char*)arg));
                     blabel->SetAlign(1);
                     Window1.CreateChild(blabel);
                 } break;
@@ -1927,7 +1927,7 @@ void* CPWindow1::OnUpdateGUI(const int id, const PICSimlabGUIType type, const PI
                     // gauge
                     snprintf(name, 128, "b_label%d", id);
                     CLabel* blabel = (CLabel*)Window1.GetChildByName(lxString::FromUTF8(name));
-                    blabel->SetText(lxString::FromUTF8((const char*)arg));
+                    blabel->SetText(zh::BoardCtrlText((const char*)arg));
                 } break;
                 default:
                     break;
@@ -1947,7 +1947,7 @@ void* CPWindow1::OnUpdateGUI(const int id, const PICSimlabGUIType type, const PI
                     bbutton->SetHeight(24);
                     bbutton->SetEnable(1);
                     bbutton->SetVisible(1);
-                    bbutton->SetText(lxString::FromUTF8((const char*)arg));
+                    bbutton->SetText(zh::BoardCtrlText((const char*)arg));
                     bbutton->SetTag(4);
                     bbutton->EvMouseButtonRelease = EVMOUSEBUTTONRELEASE & CPWindow1::board_ButtonEvent;
                     Window1.CreateChild(bbutton);
@@ -1961,7 +1961,7 @@ void* CPWindow1::OnUpdateGUI(const int id, const PICSimlabGUIType type, const PI
                     // gauge
                     snprintf(name, 128, "b_label%d", id);
                     CLabel* blabel = (CLabel*)Window1.GetChildByName(lxString::FromUTF8(name));
-                    blabel->SetText(lxString::FromUTF8((const char*)arg));
+                    blabel->SetText(zh::BoardCtrlText((const char*)arg));
                 } break;
                 default:
                     break;
@@ -1996,7 +1996,7 @@ void* CPWindow1::OnUpdateGUI(const int id, const PICSimlabGUIType type, const PI
                     blabel->SetHeight(20);
                     blabel->SetEnable(1);
                     blabel->SetVisible(1);
-                    blabel->SetText(lxString::FromUTF8((const char*)arg));
+                    blabel->SetText(zh::BoardCtrlText((const char*)arg));
                     blabel->SetAlign(1);
                     Window1.CreateChild(blabel);
                 } break;
@@ -2062,7 +2062,7 @@ void CPWindow1::menu1_File_LoadBoardDemo_EvMenuActive(CControl* control) {
         }
     } else {
         PICSimLab.RegisterError("PICSimLab",
-                                "Demo for board " + PICSimLab.GetBoard()->GetName() + " not found!" + fdemo);
+                                "未找到开发板 " + PICSimLab.GetBoard()->GetName() + " 的示例文件:\n" + fdemo);
     }
 }
 
@@ -2540,10 +2540,14 @@ int CPWindow1::WinCmd(CControl* ctrl, const PICSimLabWindowAction action, const 
             ((CPWindow*)ctrl)->WDestroy();
             ctrl = NULL;
             break;
-        case PWA_WINDOWLOADXML:
+        case PWA_WINDOWLOADXML: {
             ((CPWindow*)ctrl)->DestroyChilds();
-            return ((CPWindow*)ctrl)->LoadXMLContextAndCreateChilds(lxString::FromUTF8(Value));
-            break;
+            int loaded = ((CPWindow*)ctrl)->LoadXMLContextAndCreateChilds(lxString::FromUTF8(Value));
+            if (loaded) {
+                zh::TranslateLoadedWindow((CPWindow*)ctrl);
+            }
+            return loaded;
+        } break;
         case PWA_WINDOWSHOW:
             ((CPWindow*)ctrl)->Show();
             break;
@@ -2788,11 +2792,11 @@ void CPWindow1::menu1_Help_Check_for_Update_EvMenuActive(CControl* control) {
     int HasUpdate = -1;
 #endif
 
-    snprintf(version, sizeof(version), "Installed version: \"%s %s %s %s\"\n\n %s remote version: %s\n", _VERSION_, _DATE_, _ARCH_, _PKG_,
-            (PICSimLab.GetCheckForDevelVersionUpdate() == 1) ? "Development" : "Stable", nversion);
+    snprintf(version, sizeof(version), "当前版本: \"%s %s %s %s\"\n\n远端(%s)版本: %s\n", _VERSION_, _DATE_, _ARCH_, _PKG_,
+             (PICSimLab.GetCheckForDevelVersionUpdate() == 1) ? "开发版" : "稳定版", nversion);
 
     if (HasUpdate == 1) {
-        snprintf(msg, sizeof(msg), "%s \nNew version available!\n Open browser for download?", version);
+        snprintf(msg, sizeof(msg), "%s\n发现上游新版本!\n是否打开浏览器查看?", version);
         printf("PICSimLab: New version available!\n");
         if (Dialog_sz(lxString::FromUTF8(msg), 500, 250)) {
             lxLaunchDefaultBrowser(
@@ -2800,11 +2804,11 @@ void CPWindow1::menu1_Help_Check_for_Update_EvMenuActive(CControl* control) {
         }
 
     } else if (HasUpdate == 0) {
-        snprintf(msg, sizeof(msg), "%s \n No update available.", version);
+        snprintf(msg, sizeof(msg), "%s\n当前已是最新版本。", version);
         printf("PICSimLab: No update available.\n");
         Message_sz(lxString::FromUTF8(msg), 500, 250);
     } else {
-        snprintf(msg, sizeof(msg), "%s \n Error connecting to remote server.", version);
+        snprintf(msg, sizeof(msg), "%s\n连接远端服务器失败。", version);
         printf("PICSimLab: Error connecting to remote server.\n");
         Message_sz(lxString::FromUTF8(msg), 500, 250);
     }

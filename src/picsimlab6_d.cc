@@ -37,7 +37,7 @@ CPWindow6::CPWindow6(void) {
     SetEnable(1);
     SetVisible(0);
     SetPopupMenu(NULL);
-    SetTitle(lxT("PICSimLab Project Wizard"));
+    SetTitle(zh::Tr("PICSimLab - 工程向导"));
     SetOverrideRedirect(0);
     EvOnCreate = EVONCREATE & CPWindow6::_EvOnCreate;
     EvOnShow = EVONSHOW & CPWindow6::_EvOnShow;
@@ -54,7 +54,7 @@ CPWindow6::CPWindow6(void) {
     label1.SetEnable(1);
     label1.SetVisible(1);
     label1.SetPopupMenu(NULL);
-    label1.SetText(lxT("Board: xxx"));
+    label1.SetText(zh::Tr("开发板: xxx"));
     label1.SetAlign(1);
     CreateChild(&label1);
     // label2
@@ -70,7 +70,7 @@ CPWindow6::CPWindow6(void) {
     label2.SetEnable(1);
     label2.SetVisible(1);
     label2.SetPopupMenu(NULL);
-    label2.SetText(lxT("Microcontroller: xxx"));
+    label2.SetText(zh::Tr("微控制器: xxx"));
     label2.SetAlign(1);
     CreateChild(&label2);
     // combo1
@@ -104,7 +104,7 @@ CPWindow6::CPWindow6(void) {
     label3.SetEnable(1);
     label3.SetVisible(1);
     label3.SetPopupMenu(NULL);
-    label3.SetText(lxT("IDE:"));
+    label3.SetText(zh::Tr("IDE:"));
     label3.SetAlign(1);
     CreateChild(&label3);
     // label4
@@ -120,7 +120,7 @@ CPWindow6::CPWindow6(void) {
     label4.SetEnable(1);
     label4.SetVisible(1);
     label4.SetPopupMenu(NULL);
-    label4.SetText(lxT("Framework:"));
+    label4.SetText(zh::Tr("开发框架:"));
     label4.SetAlign(1);
     CreateChild(&label4);
     // combo2
@@ -154,7 +154,7 @@ CPWindow6::CPWindow6(void) {
     label5.SetEnable(1);
     label5.SetVisible(1);
     label5.SetPopupMenu(NULL);
-    label5.SetText(lxT("Template:"));
+    label5.SetText(zh::Tr("工程模板:"));
     label5.SetAlign(1);
     CreateChild(&label5);
     // combo3
@@ -189,7 +189,7 @@ CPWindow6::CPWindow6(void) {
     button1.SetVisible(1);
     button1.SetPopupMenu(NULL);
     button1.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow6::button1_EvMouseButtonClick;
-    button1.SetText(lxT("Create"));
+    button1.SetText(zh::Tr("创建"));
     CreateChild(&button1);
     // button2
     button2.SetFOwner(this);
@@ -205,7 +205,7 @@ CPWindow6::CPWindow6(void) {
     button2.SetVisible(1);
     button2.SetPopupMenu(NULL);
     button2.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow6::button2_EvMouseButtonClick;
-    button2.SetText(lxT("Create and Open"));
+    button2.SetText(zh::Tr("创建并打开"));
     CreateChild(&button2);
     // button3
     button3.SetFOwner(this);
@@ -221,7 +221,7 @@ CPWindow6::CPWindow6(void) {
     button3.SetVisible(1);
     button3.SetPopupMenu(NULL);
     button3.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow6::button3_EvMouseButtonClick;
-    button3.SetText(lxT("Cancel"));
+    button3.SetText(zh::Tr("取消"));
     CreateChild(&button3);
     // label6
     label6.SetFOwner(this);
@@ -236,7 +236,7 @@ CPWindow6::CPWindow6(void) {
     label6.SetEnable(1);
     label6.SetVisible(1);
     label6.SetPopupMenu(NULL);
-    label6.SetText(lxT("Prj. name:"));
+    label6.SetText(zh::Tr("工程名称:"));
     label6.SetAlign(1);
     CreateChild(&label6);
     // edit1
@@ -287,7 +287,7 @@ CPWindow6::CPWindow6(void) {
     button4.SetVisible(1);
     button4.SetPopupMenu(NULL);
     button4.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow6::button4_EvMouseButtonClick;
-    button4.SetText(lxT("Open Existing"));
+    button4.SetText(zh::Tr("打开已有工程"));
     CreateChild(&button4);
     // button5
     button5.SetFOwner(this);
@@ -303,7 +303,7 @@ CPWindow6::CPWindow6(void) {
     button5.SetVisible(1);
     button5.SetPopupMenu(NULL);
     button5.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow6::button5_EvMouseButtonClick;
-    button5.SetText(lxT("Help"));
+    button5.SetText(zh::Tr("帮助"));
     CreateChild(&button5);
     /*#Others*/
     // lxrad automatic generated block end, don't edit above!

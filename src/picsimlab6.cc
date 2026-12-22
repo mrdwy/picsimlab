@@ -25,6 +25,7 @@
 
 // Project Wizard
 
+#include "i18n_zh.h"
 #include "picsimlab6.h"
 #include "picsimlab1.h"
 #include "picsimlab6_d.cc"
@@ -45,15 +46,15 @@ void CPWindow6::_EvOnCreate(CControl* control) {
     SetTitle(((PICSimLab.GetInstanceNumber() > 0)
                   ? lxString::FromUTF8("PICSimLab[" + std::to_string(PICSimLab.GetInstanceNumber()) + "] - ")
                   : lxT("PICSimLab - ")) +
-             lxString::FromUTF8("Project Wizard"));
+             zh::Tr("工程向导"));
 }
 
 void CPWindow6::_EvOnShow(CControl* control) {
     board = PICSimLab.GetBoard()->GetName();
     processor = PICSimLab.GetBoard()->GetProcessorName();
 
-    label1.SetText(lxString::FromUTF8("Board: " + board));
-    label2.SetText(lxString::FromUTF8("Microcontroller: " + processor));
+    label1.SetText(lxString::FromUTF8("开发板: " + board));
+    label2.SetText(lxString::FromUTF8("微控制器: " + processor));
 
     combo1.SetItems(lxString::FromUTF8(PICSimLab.GetBoard()->GetSupportedIDEs()));
     combo1.SetText(combo1.GetItem(0));
@@ -405,7 +406,7 @@ int CPWindow6::CreateProject(const std::string ide_, const std::string framework
                     pio_test = 0;
                     ftype = "hex";
                 } else {
-                    PICSimLab.RegisterError("PICSimLab", (const char*)("Not supported board: " + board_).c_str());
+                    PICSimLab.RegisterError("PICSimLab", (const char*)("不支持的开发板: " + board_).c_str());
                     PICSimLab.SystemCmd(PSC_REMOVEDIR, (const char*)prjdir.c_str());
                     WDestroy();
                     return 1;
@@ -695,7 +696,7 @@ int CPWindow6::CreateProject(const std::string ide_, const std::string framework
                     }
                     mplabx_freq = "8000000L";
                 } else {
-                    PICSimLab.RegisterError("PICSimLab", "Not supported board: " + board_);
+                    PICSimLab.RegisterError("PICSimLab", "不支持的开发板: " + board_);
                     PICSimLab.SystemCmd(PSC_REMOVEDIR, (const char*)prjdir.c_str());
                     WDestroy();
                     return 1;
@@ -891,7 +892,7 @@ int CPWindow6::OpenProject(std::string path, std::string type) {
             } else if (PICSimLab.SystemCmd(PSC_FILEEXISTS, "C:\\Program Files\\Microsoft VS Code\\Code.exe")) {
                 strncpy(vscode_path, "C:\\Program Files\\Microsoft VS Code\\Code.exe", 1023);
             } else {
-                if (Dialog_sz(lxT("VS Code executable not found!\n Search on disk?"), 400, 200)) {
+                if (Dialog_sz(zh::Tr("未找到 VS Code 可执行文件!\n是否手动浏览查找?"), 400, 200)) {
                     filedialog1.SetFileName(lxString::FromUTF8(vscode_path));
                     filedialog1.SetFilter(lxT("All Files (*.exe)|*.exe"));
                     filedialog1.Run();
@@ -905,7 +906,7 @@ int CPWindow6::OpenProject(std::string path, std::string type) {
             } else if (PICSimLab.SystemCmd(PSC_FILEEXISTS, "/snap/bin/code")) {
                 strncpy(vscode_path, "/snap/bin/code", 1023);
             } else {
-                if (Dialog_sz(lxT("VS Code executable not found!\n Search on disk?"), 400, 200)) {
+                if (Dialog_sz(zh::Tr("未找到 VS Code 可执行文件!\n是否手动浏览查找?"), 400, 200)) {
                     filedialog1.SetFileName(lxString::FromUTF8(vscode_path));
                     filedialog1.SetFilter(lxT("All Files (*)|*"));
                     filedialog1.Run();
@@ -958,7 +959,7 @@ int CPWindow6::OpenProject(std::string path, std::string type) {
             }
 
             if (!path_found) {
-                if (Dialog_sz(lxT("MPLAB X IDE executable not found!\n Search on disk?"), 400, 200)) {
+                if (Dialog_sz(zh::Tr("未找到 MPLAB X IDE 可执行文件!\n是否手动浏览查找?"), 400, 200)) {
 #ifdef _WIN_
                     filedialog1.SetDir(lxT("C:/Program Files/Microchip/MPLABX/"));
                     filedialog1.SetFilter(lxT("All Files (*.exe)|*.exe"));

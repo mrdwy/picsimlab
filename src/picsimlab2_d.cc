@@ -37,7 +37,7 @@ CPWindow2::CPWindow2(void) {
     SetEnable(1);
     SetVisible(0);
     SetPopupMenu(NULL);
-    SetTitle(lxT("PICSimLab - Help"));
+    SetTitle(zh::Tr("PICSimLab - 帮助"));
     SetOverrideRedirect(0);
 #ifndef EXT_BROWSER
     EvOnShow = EVONSHOW & CPWindow2::_EvOnShow;
@@ -74,7 +74,7 @@ CPWindow2::CPWindow2(void) {
     button1.SetColor(lxT("#000001"));
     button1.SetPopupMenu(NULL);
     button1.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow2::button1_EvMouseButtonClick;
-    button1.SetText(lxT("Back"));
+    button1.SetText(zh::Tr("返回"));
     CreateChild(&button1);
 #endif
     /*#Others*/

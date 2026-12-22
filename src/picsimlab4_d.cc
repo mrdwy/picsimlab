@@ -12,7 +12,7 @@ CPWindow4::CPWindow4(void) {
     SetEnable(1);
     SetVisible(0);
     SetPopupMenu(NULL);
-    SetTitle(lxT("PICSimLab - Oscilloscope"));
+    SetTitle(zh::Tr("PICSimLab - 示波器"));
     SetOverrideRedirect(0);
     EvOnCreate = EVONCREATE & CPWindow4::_EvOnCreate;
     EvOnDestroy = EVONDESTROY & CPWindow4::_EvOnDestroy;
@@ -164,7 +164,7 @@ CPWindow4::CPWindow4(void) {
     togglebutton1.SetEnable(1);
     togglebutton1.SetVisible(1);
     togglebutton1.SetPopupMenu(NULL);
-    togglebutton1.SetText(lxT("On"));
+    togglebutton1.SetText(zh::Tr("开"));
     togglebutton1.SetCheck(1);
     CreateChild(&togglebutton1);
     // button1
@@ -181,7 +181,7 @@ CPWindow4::CPWindow4(void) {
     button1.SetVisible(1);
     button1.SetPopupMenu(NULL);
     button1.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow4::button1_EvMouseButtonClick;
-    button1.SetText(lxT("Color"));
+    button1.SetText(zh::Tr("颜色"));
     CreateChild(&button1);
     // togglebutton2
     togglebutton2.SetFOwner(this);
@@ -196,7 +196,7 @@ CPWindow4::CPWindow4(void) {
     togglebutton2.SetEnable(1);
     togglebutton2.SetVisible(1);
     togglebutton2.SetPopupMenu(NULL);
-    togglebutton2.SetText(lxT("On"));
+    togglebutton2.SetText(zh::Tr("开"));
     togglebutton2.SetCheck(1);
     CreateChild(&togglebutton2);
     // button2
@@ -213,7 +213,7 @@ CPWindow4::CPWindow4(void) {
     button2.SetVisible(1);
     button2.SetPopupMenu(NULL);
     button2.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow4::button2_EvMouseButtonClick;
-    button2.SetText(lxT("Color"));
+    button2.SetText(zh::Tr("颜色"));
     CreateChild(&button2);
     // togglebutton3
     togglebutton3.SetFOwner(this);
@@ -228,7 +228,7 @@ CPWindow4::CPWindow4(void) {
     togglebutton3.SetEnable(1);
     togglebutton3.SetVisible(1);
     togglebutton3.SetPopupMenu(NULL);
-    togglebutton3.SetText(lxT("Inv"));
+    togglebutton3.SetText(zh::Tr("反相"));
     togglebutton3.SetCheck(0);
     CreateChild(&togglebutton3);
     // togglebutton4
@@ -244,7 +244,7 @@ CPWindow4::CPWindow4(void) {
     togglebutton4.SetEnable(1);
     togglebutton4.SetVisible(1);
     togglebutton4.SetPopupMenu(NULL);
-    togglebutton4.SetText(lxT("Inv"));
+    togglebutton4.SetText(zh::Tr("反相"));
     togglebutton4.SetCheck(0);
     CreateChild(&togglebutton4);
     // colordialog1
@@ -268,7 +268,7 @@ CPWindow4::CPWindow4(void) {
     togglebutton5.SetEnable(1);
     togglebutton5.SetVisible(1);
     togglebutton5.SetPopupMenu(NULL);
-    togglebutton5.SetText(lxT("Trigger"));
+    togglebutton5.SetText(zh::Tr("触发"));
     togglebutton5.SetCheck(1);
     togglebutton5.EvOnToggleButton = EVONTOGGLEBUTTON & CPWindow4::togglebutton5_EvOnToggleButton;
     CreateChild(&togglebutton5);
@@ -367,7 +367,7 @@ CPWindow4::CPWindow4(void) {
     label1.SetEnable(1);
     label1.SetVisible(1);
     label1.SetPopupMenu(NULL);
-    label1.SetText(lxT("Ch 1 (V/div)"));
+    label1.SetText(zh::Tr("通道 1 (V/div)"));
     label1.SetAlign(1);
     CreateChild(&label1);
     // label2
@@ -383,7 +383,7 @@ CPWindow4::CPWindow4(void) {
     label2.SetEnable(1);
     label2.SetVisible(1);
     label2.SetPopupMenu(NULL);
-    label2.SetText(lxT("Ch 2 (V/div)"));
+    label2.SetText(zh::Tr("通道 2 (V/div)"));
     label2.SetAlign(1);
     CreateChild(&label2);
     // label3
@@ -399,7 +399,7 @@ CPWindow4::CPWindow4(void) {
     label3.SetEnable(1);
     label3.SetVisible(1);
     label3.SetPopupMenu(NULL);
-    label3.SetText(lxT("Trigger On/Off"));
+    label3.SetText(zh::Tr("触发开关"));
     label3.SetAlign(1);
     CreateChild(&label3);
     // label4
@@ -415,7 +415,7 @@ CPWindow4::CPWindow4(void) {
     label4.SetEnable(1);
     label4.SetVisible(1);
     label4.SetPopupMenu(NULL);
-    label4.SetText(lxT("Time (ms/div)"));
+    label4.SetText(zh::Tr("时基 (ms/div)"));
     label4.SetAlign(1);
     CreateChild(&label4);
     // label5
@@ -431,7 +431,7 @@ CPWindow4::CPWindow4(void) {
     label5.SetEnable(1);
     label5.SetVisible(1);
     label5.SetPopupMenu(NULL);
-    label5.SetText(lxT("Time off. (ms)"));
+    label5.SetText(zh::Tr("时间偏移 (ms)"));
     label5.SetAlign(1);
     CreateChild(&label5);
     // label6
@@ -447,7 +447,7 @@ CPWindow4::CPWindow4(void) {
     label6.SetEnable(1);
     label6.SetVisible(1);
     label6.SetPopupMenu(NULL);
-    label6.SetText(lxT("Trigger channel"));
+    label6.SetText(zh::Tr("触发通道"));
     label6.SetAlign(1);
     CreateChild(&label6);
     // label7
@@ -463,7 +463,7 @@ CPWindow4::CPWindow4(void) {
     label7.SetEnable(1);
     label7.SetVisible(1);
     label7.SetPopupMenu(NULL);
-    label7.SetText(lxT("Trigger level (V)"));
+    label7.SetText(zh::Tr("触发电平 (V)"));
     label7.SetAlign(1);
     CreateChild(&label7);
     // label8
@@ -479,7 +479,7 @@ CPWindow4::CPWindow4(void) {
     label8.SetEnable(1);
     label8.SetVisible(1);
     label8.SetPopupMenu(NULL);
-    label8.SetText(lxT("Ch 1 off. (V)"));
+    label8.SetText(zh::Tr("通道 1 偏移 (V)"));
     label8.SetAlign(1);
     CreateChild(&label8);
     // label9
@@ -495,7 +495,7 @@ CPWindow4::CPWindow4(void) {
     label9.SetEnable(1);
     label9.SetVisible(1);
     label9.SetPopupMenu(NULL);
-    label9.SetText(lxT("Ch 2 off. (V)"));
+    label9.SetText(zh::Tr("通道 2 偏移 (V)"));
     label9.SetAlign(1);
     CreateChild(&label9);
     // label10
@@ -511,7 +511,7 @@ CPWindow4::CPWindow4(void) {
     label10.SetEnable(1);
     label10.SetVisible(1);
     label10.SetPopupMenu(NULL);
-    label10.SetText(lxT("Ch 1"));
+    label10.SetText(zh::Tr("通道 1"));
     label10.SetAlign(1);
     CreateChild(&label10);
     // label11
@@ -527,7 +527,7 @@ CPWindow4::CPWindow4(void) {
     label11.SetEnable(1);
     label11.SetVisible(1);
     label11.SetPopupMenu(NULL);
-    label11.SetText(lxT("Ch 2"));
+    label11.SetText(zh::Tr("通道 2"));
     label11.SetAlign(1);
     CreateChild(&label11);
     // button3
@@ -544,7 +544,7 @@ CPWindow4::CPWindow4(void) {
     button3.SetVisible(1);
     button3.SetPopupMenu(NULL);
     button3.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow4::button3_EvMouseButtonClick;
-    button3.SetText(lxT("Autoset"));
+    button3.SetText(zh::Tr("自动设置"));
     CreateChild(&button3);
     // togglebutton6
     togglebutton6.SetFOwner(this);
@@ -559,7 +559,7 @@ CPWindow4::CPWindow4(void) {
     togglebutton6.SetEnable(1);
     togglebutton6.SetVisible(1);
     togglebutton6.SetPopupMenu(NULL);
-    togglebutton6.SetText(lxT("Stop"));
+    togglebutton6.SetText(zh::Tr("暂停"));
     togglebutton6.SetCheck(0);
     togglebutton6.EvOnToggleButton = EVONTOGGLEBUTTON & CPWindow4::togglebutton6_EvOnToggleButton;
     CreateChild(&togglebutton6);
@@ -576,7 +576,7 @@ CPWindow4::CPWindow4(void) {
     togglebutton7.SetEnable(1);
     togglebutton7.SetVisible(1);
     togglebutton7.SetPopupMenu(NULL);
-    togglebutton7.SetText(lxT("Single"));
+    togglebutton7.SetText(zh::Tr("单次"));
     togglebutton7.SetCheck(0);
     togglebutton7.EvOnToggleButton = EVONTOGGLEBUTTON & CPWindow4::togglebutton7_EvOnToggleButton;
     CreateChild(&togglebutton7);
@@ -594,7 +594,7 @@ CPWindow4::CPWindow4(void) {
     button4.SetVisible(1);
     button4.SetPopupMenu(NULL);
     button4.EvMouseButtonClick = EVMOUSEBUTTONCLICK & CPWindow4::button4_EvMouseButtonClick;
-    button4.SetText(lxT("Save Png"));
+    button4.SetText(zh::Tr("保存 PNG"));
     CreateChild(&button4);
     // filedialog1
     filedialog1.SetFOwner(this);
@@ -602,7 +602,7 @@ CPWindow4::CPWindow4(void) {
     filedialog1.SetName(lxT("filedialog1"));
     filedialog1.SetTag(0);
     filedialog1.SetFileName(lxT("untitled.png"));
-    filedialog1.SetFilter(lxT("PNG Files (*.png)|*.png"));
+    filedialog1.SetFilter(zh::Tr("PNG 图片 (*.png)|*.png"));
     filedialog1.SetType(129);
     filedialog1.EvOnClose = EVONCLOSE & CPWindow4::filedialog1_EvOnClose;
     CreateChild(&filedialog1);

@@ -1,9 +1,7 @@
 name: Linux release
 
 on:
-  workflow_run:
-    workflows: ["Release setup"]
-    types: [completed]
+  workflow_dispatch:
 
 jobs:
   buildLinux:
