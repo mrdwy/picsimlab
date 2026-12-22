@@ -56,8 +56,8 @@ jobs:
       - name: Cross-compile picsimlab.exe (zh_CN)
         run: |
           set -euo pipefail
-          make -C src clean
-          make -C src CXX="ccache x86_64-w64-mingw32-g++" FILE=Makefile.cross -j"$(nproc)" PKG='"ZH_CN"' all
+          make -C src -f Makefile.cross clean
+          make -C src -f Makefile.cross CXX="ccache x86_64-w64-mingw32-g++" -j"$(nproc)" PKG='"ZH_CN"' all
           ls -lh picsimlab_win64/picsimlab.exe
 
       - name: Package portable Win64 zip
