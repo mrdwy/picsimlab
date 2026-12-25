@@ -30,6 +30,12 @@ lxString PropLabel(const std::string& label);
 // Translate status bar prefixes/states emitted by backends and windows.
 lxString StatusText(const std::string& msg);
 
+// Translate queued errors for display, retaining file names, IDs and version numbers.
+lxString ErrorText(const std::string& msg);
+
+// Translate dialog captions, prompts and file filters without changing their values.
+lxString TranslateDialogText(const std::string& text);
+
 // Translate dynamic board control labels/buttons added via UpdateGUI().
 lxString BoardCtrlText(const std::string& text);
 

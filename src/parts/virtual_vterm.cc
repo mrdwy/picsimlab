@@ -244,11 +244,11 @@ void cpart_vterm::DrawOutput(const unsigned int i) {
             if (enable_log) {
                 SpareParts.CanvasCmd({.partn = id,
                                       .cmd = CC_ROTATEDTEXT,
-                                      .RotatedText{"Log to File: On", output[i].x1, output[i].y1, 0.0}});
+                                      .RotatedText{"记录到文件: 开", output[i].x1, output[i].y1, 0.0}});
             } else {
                 SpareParts.CanvasCmd({.partn = id,
                                       .cmd = CC_ROTATEDTEXT,
-                                      .RotatedText{"Log to File: Off", output[i].x1, output[i].y1, 0.0}});
+                                      .RotatedText{"记录到文件: 关", output[i].x1, output[i].y1, 0.0}});
             }
             break;
         case O_TERM:
@@ -478,7 +478,7 @@ void cpart_vterm::OnMouseButtonPress(unsigned int inputId, unsigned int button, 
                 if (!enable_log) {
                     SpareParts.WindowCmd(PW_MAIN, "filedialog1", PWA_FILEDIALOGSETTYPE,
                                          std::to_string(PFD_SAVE | PFD_CHANGE_DIR).c_str());
-                    SpareParts.WindowCmd(PW_MAIN, "filedialog1", PWA_FILEDIALOGSETFILTER, "Text file (*.txt)|*.txt");
+                    SpareParts.WindowCmd(PW_MAIN, "filedialog1", PWA_FILEDIALOGSETFILTER, "文本文件 (*.txt)|*.txt");
                     if (log_fname[0] == '*') {
                         SpareParts.WindowCmd(PW_MAIN, "filedialog1", PWA_FILEDIALOGSETFNAME, "untitled.txt");
                     } else {

@@ -62,10 +62,11 @@ void CPWindow5::menu1_EvMenuActive(CControl* control) {
     // Use canonical internal Name (English), not localized bilingual display Text.
     PartToCreate = ((CItemMenu*)control)->GetName().utf8_str();
 
-    if (SpareParts.GetCount() < MAX_PARTS) {
-        part* Part = SpareParts.AddPart((const char*)PartToCreate.c_str(), 50 - offsetx, 50 - offsety);
+    // AddPart queues both the capacity and creation errors for the main window.
+    part* Part = SpareParts.AddPart(PartToCreate.c_str(), 50 - offsetx, 50 - offsety);
+    PartToCreate = "";
+    if (Part) {
         _EvOnShow(control);
-        PartToCreate = "";
         PartToMove = Part->GetId();
         lxSetCursor(lxCursor(lxCURSOR_SIZENWSE));
         mdx = -10 - offsetx;
@@ -458,7 +459,7 @@ void CPWindow5::PropButtonRelease(CControl* control, unsigned int button, unsign
             break;
         default:  // browse filedialog
             Window5.filedialog1.SetType(lxFD_OPEN | lxFD_CHANGE_DIR);
-            Window5.filedialog1.SetFilter(lxT("All Files (*.*)|*.*"));
+            Window5.filedialog1.SetFilter(zh::Tr("所有文件 (*.*)|*.*"));
             Setfdtype(control->GetTag() - 2);
             Window5.filedialog1.Run();
             break;

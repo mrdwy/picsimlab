@@ -169,6 +169,7 @@ lxString PropLabel(const std::string& raw) {
         {"Log to File", "记录到文件"},
         {"Mode", "模式"},
         {"Model", "型号"},
+        {"New Line", "换行符"},
         {"Num.", "分子"},
         {"Open", "初始状态"},
         {"Orientation", "方向"},
@@ -210,7 +211,7 @@ lxString PropLabel(const std::string& raw) {
     }
 
     // "Pin 1" .. "Pin 16" -> "引脚 1" .. "引脚 16"
-    if (StartsWith(label, "Pin ")) {
+    if (StartsWith(label, "Pin ") || StartsWith(label, "PIN ")) {
         std::string rest = TrimSpaces(label.substr(4));
         bool all_digits = !rest.empty();
         for (char c : rest) {
@@ -293,6 +294,122 @@ lxString StatusText(const std::string& msg) {
     return lxString::FromUTF8(out);
 }
 
+lxString ErrorText(const std::string& msg) {
+    static const std::unordered_map<std::string, const char*> kErrors = {
+        {"Hex file not found!", "未找到 Hex 固件文件！"},
+        {"Hex file checksum error!", "Hex 固件文件校验和错误！"},
+        {"Maximum number of spare parts reached!", "外设元件数量已达上限！"},
+        {"Error loading libqemu-stm32", "加载 libqemu-stm32 失败"},
+        {"Error loading libqemu-xtensa", "加载 libqemu-xtensa 失败"},
+        {"Error loading libqemu-riscv32", "加载 libqemu-riscv32 失败"},
+        {"Error loading esp32-v3-rom.bin", "加载 esp32-v3-rom.bin 失败"},
+        {"Error loading esp32-v3-rom.bin or esp32-v3-rom-app.bin", "加载 esp32-v3-rom.bin 或 esp32-v3-rom-app.bin 失败"},
+        {"Error loading esp32c3-rom.bin", "加载 esp32c3-rom.bin 失败"},
+        {"Invalid qemu extra option!", "QEMU 附加参数无效！"},
+        {"Error starting GDB debugger support !", "启动 GDB 调试服务失败！"},
+        {"Error starting MPLABX debugger support !", "启动 MPLABX 调试服务失败！"},
+        {"Error closing PICSimLab in last time!", "上次关闭 PICSimLab 时出错！"},
+        {"IDE type not supported!", "不支持此 IDE 类型！"},
+        {"Project type not supported!", "不支持此工程类型！"},
+        {"Warning: Unknown opcode!\nYou are probably loading code compiled for a different microcontroller \n"
+         "than the one selected for use on the board.", "警告：未知操作码！\n固件的目标微控制器可能与当前选择的型号不一致。"},
+    };
+    auto it = kErrors.find(msg);
+    if (it != kErrors.end()) {
+        return Tr(it->second);
+    }
+
+    // Match only the fixed edges. File names and IDs may themselves contain English error text.
+    struct Pattern {
+        std::string prefix, suffix;
+        const char* before;
+        const char* after;
+    };
+    static const Pattern patterns[] = {
+        {"File ", " not found!", "未找到文件 ", ""},
+        {"File ", " is not a .pzw file!", "文件 ", " 不是有效的 .pzw 工作区文件！"},
+        {"File ", " can't be open!", "无法打开文件 ", ""},
+        {"File Not found \n", "\n loading default.", "未找到文件\n", "\n正在加载默认文件。"},
+        {"Erro creating part: ", "", "创建外设元件失败: ", ""},
+        {"Error creating part: ", "", "创建外设元件失败: ", ""},
+        {"Error loading part: ", "", "加载外设元件失败: ", ""},
+        {"Vterm error loading file:\n", "", "虚拟串口终端加载文件失败:\n", ""},
+        {"Unknown processor ", "! Loading Default.", "未知处理器型号 ", "！正在加载默认型号。"},
+        {"Unknown processor ", "", "未知处理器型号 ", ""},
+        {"Unknown board ", "", "未知开发板 ", ""},
+        {"Invalid board ", "!\n Using default board!", "无效的开发板 ", "！\n正在使用默认开发板。"},
+        {"Invalid code template: ", "", "无效的代码模板: ", ""},
+        {"Project dir ", " already exists!", "工程目录 ", " 已存在！"},
+        {"Project dir ", " can't be created!", "无法创建工程目录 ", ""},
+        {"Project dir not found!\n", "", "未找到工程目录！\n", ""},
+        {"IDE of type [", "] not supported!", "不支持的 IDE 类型 [", "]！"},
+        {"Invalid VCD file ", "", "无效的 VCD 文件 ", ""},
+        {"VCD var type [", "] not supported!", "不支持的 VCD 变量类型 [", "]！"},
+        {"PICSimLab: VCD_Play Error loading from file: \n", "", "VCD 回放加载文件失败:\n", ""},
+        {"Error open file ", "", "无法打开文件 ", ""},
+        {"Can't open rcontrol TCP port ", "\n It is already in use by another application!",
+         "无法打开远程控制 TCP 端口 ", "，该端口已被其他应用程序占用！"},
+        {"Can't open mplabxd TCP port ", "\n It is already in use by another application!",
+         "无法打开 mplabxd TCP 端口 ", "，该端口已被其他应用程序占用！"},
+        {"Error closing PICSimLab in last time!\n Using default mode.\n Error log file: ",
+         "\n If the problem persists, please consider opening an issue on github.\n ",
+         "上次关闭 PICSimLab 时出错！\n正在使用默认模式。\n错误日志文件: ", "\n如果问题仍然存在，请在 GitHub 上提交问题。"},
+    };
+    for (const auto& p : patterns) {
+        if (msg.size() >= p.prefix.size() + p.suffix.size() && StartsWith(msg, p.prefix) &&
+            msg.compare(msg.size() - p.suffix.size(), p.suffix.size(), p.suffix) == 0) {
+            const size_t length = msg.size() - p.prefix.size() - p.suffix.size();
+            return lxString::FromUTF8(p.before + msg.substr(p.prefix.size(), length) + p.after);
+        }
+    }
+
+    const std::string image = "Error loading part [";
+    const std::string marker = "]image:";
+    if (StartsWith(msg, image)) {
+        const size_t pos = msg.find(marker, image.size());
+        if (pos != std::string::npos) {
+            return lxString::FromUTF8("加载元件图像失败 [" + msg.substr(image.size(), pos - image.size()) + "]:" +
+                                      msg.substr(pos + marker.size()));
+        }
+    }
+
+    const std::string partPrefix = " parts[";
+    if (StartsWith(msg, partPrefix)) {
+        const std::string marker = ") Error reading preferences! Readed(";
+        const size_t pos = msg.find(marker, partPrefix.size());
+        if (pos != std::string::npos) {
+            std::string counts = msg.substr(pos + marker.size());
+            ReplaceAll(counts, ") != Expected(", ")，预期字段数(");
+            return lxString::FromUTF8("元件[" + msg.substr(partPrefix.size(), pos - partPrefix.size()) +
+                                      ") 配置读取失败！实际字段数(" + counts);
+        }
+    }
+
+    // Part map errors include a part name, board map errors do not.
+    const size_t separator = StartsWith(msg, "Error open ") ? std::string::npos : msg.find(": Error open ");
+    const size_t start = separator == std::string::npos ? 0 : separator + 2;
+    const std::string detail = msg.substr(start);
+    if (StartsWith(detail, "Error open input.map:") || StartsWith(detail, "Error open output.map:")) {
+        return lxString::FromUTF8(msg.substr(0, start) + ReplacePrefix(detail, "Error open ", "无法打开 "));
+    }
+
+    const std::string newer = "The loaded workspace was made with a newer version ";
+    const std::string update = ".\n Please update your PICSimLab ";
+    if (StartsWith(msg, newer)) {
+        const size_t pos = msg.find(update, newer.size());
+        if (pos != std::string::npos) {
+            std::string current = msg.substr(pos + update.size());
+            if (current.size() >= 2 && current.compare(current.size() - 2, 2, " .") == 0) {
+                current.resize(current.size() - 2);
+            }
+            return lxString::FromUTF8("此工作区由更高版本的 PICSimLab " + msg.substr(newer.size(), pos - newer.size()) +
+                                      " 创建。\n请升级 PICSimLab（当前版本 " + current + "）。");
+        }
+        return lxString::FromUTF8(ReplacePrefix(msg, newer, "此工作区使用了更高版本的 PICSimLab "));
+    }
+    return lxString::FromUTF8(msg);
+}
+
 lxString BoardCtrlText(const std::string& text) {
     static const std::unordered_map<std::string, const char*> kCtrls = {
         {"Clk (Mhz)", "时钟(MHz)"},
@@ -326,8 +443,12 @@ lxString BoardCtrlText(const std::string& text) {
     return lxString::FromUTF8(text);
 }
 
-static lxString TranslateDialogText(const std::string& text) {
+lxString TranslateDialogText(const std::string& text) {
     static const std::unordered_map<std::string, const char*> kDlgText = {
+        // Part file dialogs
+        {"Value change dump (*.vcd)|*.vcd", "VCD 波形文件 (*.vcd)|*.vcd"},
+        {"SD Card image (*.img)|*.img", "SD 卡镜像文件 (*.img)|*.img"},
+        {"PICSimLab Binary File (*.bin)|*.bin", "PICSimLab 二进制文件 (*.bin)|*.bin"},
         // Window titles
         {"Virtual Terminal", "虚拟串口终端"},
         {"Config Qemu", "QEMU 配置"},
@@ -359,6 +480,10 @@ static lxString TranslateDialogText(const std::string& text) {
     auto it = kDlgText.find(text);
     if (it != kDlgText.end()) {
         return lxString::FromUTF8(it->second);
+    }
+
+    if (StartsWith(text, "Overwriting file: ")) {
+        return lxString::FromUTF8(ReplacePrefix(text, "Overwriting file: ", "是否覆盖已有文件: "));
     }
 
     // Also handle prefix variants for other QEMU boards (e.g. ESP32-C3 / STM32).
@@ -409,6 +534,14 @@ void TranslateLoadedWindow(CPWindow* win) {
                 } else {
                     lbl->SetText(PropLabel(t));
                 }
+            }
+        } else if (cls == "CCombo" && title == "Virtual Terminal") {
+            // The terminal compares the original combo values when sending data.
+            CCombo* combo = static_cast<CCombo*>(child);
+            if (combo->GetName() == lxT("combo1")) {
+                combo->SetHint(Tr("换行符：无、换行 (LF)、回车 (CR)、回车换行 (CRLF)"));
+            } else if (combo->GetName() == lxT("combo2")) {
+                combo->SetHint(Tr("串口波特率"));
             }
         } else if (cls == "CButton") {
             CButton* btn = static_cast<CButton*>(child);

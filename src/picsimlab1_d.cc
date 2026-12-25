@@ -23,6 +23,7 @@
    For e-mail suggestions :  lcgamboa@yahoo.com
    ######################################################################## */
 
+#include "i18n_zh.h"
 #include "picsimlab1.h"
 
 CPWindow1::CPWindow1(void) {
@@ -108,7 +109,7 @@ CPWindow1::CPWindow1(void) {
     combo1.SetY(6);
     combo1.SetWidth(75);
     combo1.SetHeight(25);
-    combo1.SetHint(lxT(""));
+    combo1.SetHint(zh::Tr("设置仿真时钟频率 (MHz)"));
     combo1.SetEnable(1);
     combo1.SetVisible(1);
     combo1.SetColor(lxT("#000001"));
@@ -144,7 +145,7 @@ CPWindow1::CPWindow1(void) {
     label2.SetY(38);
     label2.SetWidth(84);
     label2.SetHeight(21);
-    label2.SetHint(lxT(""));
+    label2.SetHint(zh::Tr("仿真速度相对于实际时间的倍数"));
     label2.SetEnable(1);
     label2.SetVisible(1);
     label2.SetColor(lxT("#000001"));
@@ -165,7 +166,7 @@ CPWindow1::CPWindow1(void) {
     menu1_File.SetName(lxT("menu1_File"));
     menu1_File.SetTag(0);
     menu1_File.SetText(zh::Tr("文件"));
-    menu1_File.SetMenuItems(zh::Tr("加载 Hex 固件,重新加载上次固件,参数配置,保存工作区,加载工作区,加载开发板示例,退出,"));
+    menu1_File.SetMenuItems(zh::Tr("加载 Hex 固件,重新加载上次固件,保存 Hex 固件,参数配置,保存工作区,加载工作区,加载开发板示例,退出,"));
     menu1.CreateChild(&menu1_File);
     // menu1_Board
     menu1_Board.SetFOwner(this);
@@ -485,7 +486,7 @@ CPWindow1::CPWindow1(void) {
     togglebutton1.SetY(34);
     togglebutton1.SetWidth(75);
     togglebutton1.SetHeight(27);
-    togglebutton1.SetHint(lxT(""));
+    togglebutton1.SetHint(zh::Tr("切换调试模式并重新启动仿真"));
     togglebutton1.SetEnable(1);
     togglebutton1.SetVisible(1);
     togglebutton1.SetColor(lxT("#000001"));

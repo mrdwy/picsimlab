@@ -894,7 +894,7 @@ int CPWindow6::OpenProject(std::string path, std::string type) {
             } else {
                 if (Dialog_sz(zh::Tr("未找到 VS Code 可执行文件!\n是否手动浏览查找?"), 400, 200)) {
                     filedialog1.SetFileName(lxString::FromUTF8(vscode_path));
-                    filedialog1.SetFilter(lxT("All Files (*.exe)|*.exe"));
+                    filedialog1.SetFilter(zh::Tr("可执行文件 (*.exe)|*.exe"));
                     filedialog1.Run();
                 }
                 return 1;
@@ -908,7 +908,7 @@ int CPWindow6::OpenProject(std::string path, std::string type) {
             } else {
                 if (Dialog_sz(zh::Tr("未找到 VS Code 可执行文件!\n是否手动浏览查找?"), 400, 200)) {
                     filedialog1.SetFileName(lxString::FromUTF8(vscode_path));
-                    filedialog1.SetFilter(lxT("All Files (*)|*"));
+                    filedialog1.SetFilter(zh::Tr("所有文件 (*)|*"));
                     filedialog1.Run();
                 }
                 return 1;
@@ -962,10 +962,10 @@ int CPWindow6::OpenProject(std::string path, std::string type) {
                 if (Dialog_sz(zh::Tr("未找到 MPLAB X IDE 可执行文件!\n是否手动浏览查找?"), 400, 200)) {
 #ifdef _WIN_
                     filedialog1.SetDir(lxT("C:/Program Files/Microchip/MPLABX/"));
-                    filedialog1.SetFilter(lxT("All Files (*.exe)|*.exe"));
+                    filedialog1.SetFilter(zh::Tr("可执行文件 (*.exe)|*.exe"));
 #else
                     filedialog1.SetDir(lxT("/opt/microchip/mplabx/"));
-                    filedialog1.SetFilter(lxT("All Files (*)|*"));
+                    filedialog1.SetFilter(zh::Tr("所有文件 (*)|*"));
 #endif
                     filedialog1.Run();
                 }

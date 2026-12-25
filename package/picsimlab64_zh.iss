@@ -22,6 +22,12 @@
 AppId={{27A02D7D-EA5E-44B6-B7E1-E68B2E827DC5}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
+VersionInfoVersion=0.9.3.4
+VersionInfoCompany=mrdwy (based on lcgamboa/picsimlab)
+VersionInfoDescription=PICSimLab 0.9.3 简体中文版安装程序
+VersionInfoProductName=PICSimLab
+VersionInfoProductVersion=0.9.3
+VersionInfoCopyright=Copyright (c) 2010-2026 Luis Claudio Gamboa Lopes (GPL-2.0)
 AppVerName={#MyAppVerName}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}

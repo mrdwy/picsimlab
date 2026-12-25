@@ -343,7 +343,7 @@ void CPWindow1::timer2_EvOnTime(CControl* control) {
     label2.SetText(lxString::FromUTF8(FloatStrFormat("速度: %3.2fx", ((float)BASETIMER) / timer1.GetTime())));
 
     if (PICSimLab.GetErrorCount()) {
-        Message_sz(lxString::FromUTF8(PICSimLab.GetError(0).c_str()), 600, 240);
+        Message_sz(zh::ErrorText(PICSimLab.GetError(0)), 600, 240);
         PICSimLab.DeleteError(0);
     }
     PICSimLab.status &= ~ST_T2;
@@ -2253,7 +2253,7 @@ int CPWindow1::OnSystemCmd(const PICSimLabSystemCmd cmd, const char* Arg, void* 
             return lxLaunchDefaultApplication(lxString::FromUTF8(Arg));
             break;
         case PSC_SHOWDIALOG:
-            return Dialog_sz(lxString::FromUTF8(Arg), 400, 200);
+            return Dialog_sz(zh::TranslateDialogText(Arg), 400, 200);
             break;
         case PSC_BASENAME:
             strcpy((char*)ReturnBuff, (const char*)basename(lxString::FromUTF8(Arg)).utf8_str());
@@ -2486,7 +2486,7 @@ int CPWindow1::WinCmd(CControl* ctrl, const PICSimLabWindowAction action, const 
             break;
 
         case PWA_LABELSETTEXT:
-            ((CLabel*)ctrl)->SetText(lxString::FromUTF8(Value));
+            ((CLabel*)ctrl)->SetText(zh::PropLabel(Value));
             break;
 
         case PWA_SETENABLE:
@@ -2596,7 +2596,7 @@ int CPWindow1::WinCmd(CControl* ctrl, const PICSimLabWindowAction action, const 
             ((CFileDialog*)ctrl)->SetFileName(lxString::FromUTF8(Value));
             break;
         case PWA_FILEDIALOGSETFILTER:
-            ((CFileDialog*)ctrl)->SetFilter(lxString::FromUTF8(Value));
+            ((CFileDialog*)ctrl)->SetFilter(zh::TranslateDialogText(Value));
             break;
         case PWA_FILEDIALOGSETTYPE:
             ((CFileDialog*)ctrl)->SetType(std::stoi(Value));
@@ -2793,7 +2793,8 @@ void CPWindow1::menu1_Help_Check_for_Update_EvMenuActive(CControl* control) {
 #endif
 
     snprintf(version, sizeof(version), "当前版本: \"%s %s %s %s\"\n\n远端(%s)版本: %s\n", _VERSION_, _DATE_, _ARCH_, _PKG_,
-             (PICSimLab.GetCheckForDevelVersionUpdate() == 1) ? "开发版" : "稳定版", nversion);
+             (PICSimLab.GetCheckForDevelVersionUpdate() == 1) ? "开发版" : "稳定版",
+             HasUpdate < 0 ? "暂不可用" : nversion);
 
     if (HasUpdate == 1) {
         snprintf(msg, sizeof(msg), "%s\n发现上游新版本!\n是否打开浏览器查看?", version);

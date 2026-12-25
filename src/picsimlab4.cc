@@ -162,29 +162,29 @@ void CPWindow4::DrawScreen(void) {
 
     draw1.Canvas.SetFgColor(button1.GetColor());
     if (togglebutton1.GetCheck()) {
-        snprintf(text, 100, "CH1 %6.2fV %6.2fV %c", spind1.GetValue(), spind2.GetValue(),
-                 ((togglebutton3.GetCheck() == 1) ? 'I' : 'N'));
+        snprintf(text, 100, "通道1 %.2fV %.2fV %s", spind1.GetValue(), spind2.GetValue(),
+                 ((togglebutton3.GetCheck() == 1) ? "反相" : "正常"));
     } else {
-        snprintf(text, 100, "CH1 关");
+        snprintf(text, 100, "通道1 关");
     }
     draw1.Canvas.RotatedText(lxString::FromUTF8(text), 10, HMAX + 1, 0);
 
     draw1.Canvas.SetFgColor(button2.GetColor());
     if (togglebutton2.GetCheck()) {
-        snprintf(text, 100, "CH2 %6.2fV %6.2fV %c", spind3.GetValue(), spind4.GetValue(),
-                 ((togglebutton4.GetCheck() == 1) ? 'I' : 'N'));
+        snprintf(text, 100, "通道2 %.2fV %.2fV %s", spind3.GetValue(), spind4.GetValue(),
+                 ((togglebutton4.GetCheck() == 1) ? "反相" : "正常"));
     } else {
-        snprintf(text, 100, "CH2 关");
+        snprintf(text, 100, "通道2 关");
     }
     draw1.Canvas.RotatedText(lxString::FromUTF8(text), 10, HMAX + 14, 0);
 
     draw1.Canvas.SetFgColor(200, 200, 200);
-    snprintf(text, 100, "TM %6.3fms  %6.3fms", spind5.GetValue(), spind6.GetValue());
+    snprintf(text, 100, "时基 %.3fms  %.3fms", spind5.GetValue(), spind6.GetValue());
     draw1.Canvas.RotatedText(lxString::FromUTF8(text), WMAX / 2, HMAX + 1, 0);
 
     draw1.Canvas.SetFgColor(200, 200, 0);
     if (togglebutton5.GetCheck()) {
-        snprintf(text, 100, "TRG CH%s %6.2fV ", (const char*)combo1.GetText().utf8_str(), spind7.GetValue());
+        snprintf(text, 100, "触发 通道%s %.2fV", (const char*)combo1.GetText().utf8_str(), spind7.GetValue());
     } else {
         snprintf(text, 100, "触发 关");
     }
@@ -384,6 +384,10 @@ void CPWindow4::_EvOnCreate(CControl* control) {
                   ? lxString::FromUTF8("PICSimLab[" + std::to_string(PICSimLab.GetInstanceNumber()) + "] - ")
                   : lxT("PICSimLab - ")) +
              zh::Tr("示波器"));
+    combo1.SetHint(zh::Tr("选择触发通道"));
+    combo2.SetHint(zh::Tr("选择通道 1 的输入引脚"));
+    combo3.SetHint(zh::Tr("选择通道 2 的输入引脚"));
+    button4.SetHint(zh::Tr("将当前波形保存为 PNG 图片"));
     Oscilloscope.Reset();
     timer1.SetRunState(0);
 }

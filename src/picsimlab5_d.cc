@@ -1,3 +1,5 @@
+#include "i18n_zh.h"
+
 CPWindow5::CPWindow5(void) {
     // lxrad automatic generated block start, don't edit below!
     SetFOwner(this);
@@ -34,7 +36,7 @@ CPWindow5::CPWindow5(void) {
     draw1.SetY(5);
     draw1.SetWidth(827);
     draw1.SetHeight(356);
-    draw1.SetHint(lxT(""));
+    draw1.SetHint(zh::Tr("右键单击元件可打开菜单，拖动空白区域可平移画布"));
     draw1.SetEnable(1);
     draw1.SetVisible(1);
     draw1.SetColor(lxT("#000001"));
@@ -54,7 +56,7 @@ CPWindow5::CPWindow5(void) {
     menu1_File.SetName(lxT("menu1_File"));
     menu1_File.SetTag(0);
     menu1_File.SetText(zh::Tr("文件"));
-    menu1_File.SetMenuItems(zh::Tr("保存配置,加载配置,保存引脚别名,加载引脚别名,"));
+    menu1_File.SetMenuItems(zh::Tr("新建配置,保存配置,加载配置,保存引脚别名,加载引脚别名,"));
     menu1.CreateChild(&menu1_File);
     // menu1_Edit
     menu1_Edit.SetFOwner(this);
@@ -103,7 +105,7 @@ CPWindow5::CPWindow5(void) {
     pmenu2.SetName(lxT("pmenu2"));
     pmenu2.SetTag(0);
     pmenu2.SetText(lxT(""));
-    pmenu2.SetMenuItems(zh::Tr("属性设置,移动,删除,帮助,关于,"));
+    pmenu2.SetMenuItems(zh::Tr("属性设置,移动,旋转,删除,帮助,关于,"));
     CreateChild(&pmenu2);
     // pmenu2_Properties
     pmenu2_Properties.SetFOwner(this);
