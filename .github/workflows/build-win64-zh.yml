@@ -86,11 +86,39 @@ jobs:
           zip -r -q "dist/PICSimLab_0.9.3_zh_CN_win64.zip" picsimlab_win64/
           ls -lh dist/PICSimLab_0.9.3_zh_CN_win64.zip
 
+      - name: Package single-file Win64 zh_CN patch zip
+        run: |
+          set -euo pipefail
+          PATCH_DIR="PICSimLab_0.9.3_zh_CN_patch_win64"
+          rm -rf "${PATCH_DIR}"
+          mkdir -p "${PATCH_DIR}" dist
+          cp -f picsimlab_win64/picsimlab.exe "${PATCH_DIR}/"
+          cp -f COPYING "${PATCH_DIR}/"
+          cp -f package/patch/安装中文补丁.bat "${PATCH_DIR}/"
+          cp -f package/patch/还原英文原版.bat "${PATCH_DIR}/"
+          cp -f package/patch/补丁使用说明.txt "${PATCH_DIR}/"
+          python3 - <<'PY'
+          import os, zipfile
+          root = "PICSimLab_0.9.3_zh_CN_patch_win64"
+          out_zip = "dist/PICSimLab_0.9.3_zh_CN_patch_win64.zip"
+          with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+              for name in sorted(os.listdir(root)):
+                  full = os.path.join(root, name)
+                  zf.write(full, arcname=f"{root}/{name}")
+          PY
+          ls -lh dist/PICSimLab_0.9.3_zh_CN_patch_win64.zip
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: PICSimLab_0.9.3_zh_CN_win64
           path: dist/PICSimLab_0.9.3_zh_CN_win64.zip
+
+      - name: Upload patch artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PICSimLab_0.9.3_zh_CN_patch_win64
+          path: dist/PICSimLab_0.9.3_zh_CN_patch_win64.zip
 
   package-installer:
     needs: build-win64
@@ -168,6 +196,7 @@ jobs:
         run: |
           set -euo pipefail
           ls -lh release/
+          test -f release/PICSimLab_0.9.3_zh_CN_patch_win64.zip
           test -f release/PICSimLab_0.9.3_zh_CN_win64_setup.exe
           test -f release/PICSimLab_0.9.3_zh_CN_win64.zip
 
@@ -175,16 +204,21 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
+            release/PICSimLab_0.9.3_zh_CN_patch_win64.zip
             release/PICSimLab_0.9.3_zh_CN_win64_setup.exe
             release/PICSimLab_0.9.3_zh_CN_win64.zip
           name: "PICSimLab 0.9.3 简体中文版 (${{ github.ref_name }})"
           body: |
-            ## PICSimLab 0.9.3 简体中文版（Windows 64 位安装版 & 绿色便携版）
+            ## PICSimLab 0.9.3 简体中文版（单文件补丁 / 安装版 / 绿色便携版）
 
             基于上游开源项目 [lcgamboa/picsimlab](https://github.com/lcgamboa/picsimlab)（`0.9.3`，GPL-2.0 协议）制作的简体中文汉化分支。
 
             ### 下载选择
-            - **安装版（推荐，与官方安装包一致）**：`PICSimLab_0.9.3_zh_CN_win64_setup.exe`
+            - **官方英文版单文件中文补丁（约 2 MB，推荐减少安装器误报）**：`PICSimLab_0.9.3_zh_CN_patch_win64.zip`
+              - 先安装官方英文版 [PICSimLab_0.9.3_260920_win64_setup.exe](https://github.com/lcgamboa/picsimlab/releases/tag/v0.9.3)
+              - 解压补丁包后，可手动将 `picsimlab.exe` 覆盖进安装目录（建议先备份原文件），或右键「**安装中文补丁.bat**」→「**以管理员身份运行**」自动备份并替换
+              - 如需恢复英文原版，右键运行「**还原英文原版.bat**」
+            - **完整安装版（与官方安装包一致）**：`PICSimLab_0.9.3_zh_CN_win64_setup.exe`
               - 使用 Inno Setup 6 打包，支持简体中文/英文安装向导
               - 自动创建开始菜单与桌面快捷方式，关联 `.pzw` 工程与 `.sterm` 串口终端文件
               - 沿用上游 `AppId`，覆盖旧版本时自动静默卸载旧版

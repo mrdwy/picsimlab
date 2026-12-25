@@ -1,0 +1,31 @@
+﻿PICSimLab 0.9.3 简体中文单文件补丁 使用说明
+==============================================
+
+1. 适用版本
+   - 官方 Windows 64 位 PICSimLab 0.9.3（兼容官网稳定版 260920 及 latestbuild）。
+   - 官方英文版下载：https://github.com/lcgamboa/picsimlab/releases/tag/v0.9.3
+     （下载并安装 PICSimLab_0.9.3_260920_win64_setup.exe）
+
+2. 使用方式一：手动覆盖（零脚本，最干净）
+   (1) 打开官方安装目录（默认：C:\Program Files\PicsimLab\）。
+   (2) 将原版 picsimlab.exe 重命名备份为 picsimlab_en_backup.exe。
+   (3) 将本补丁目录中的 picsimlab.exe 复制进去覆盖。
+   (4) 正常双击桌面或开始菜单的 PICSimLab 图标即可使用中文界面。
+
+3. 使用方式二：一键脚本
+   (1) 先将压缩包完整解压到一个文件夹。
+   (2) 先关闭正在运行的 PICSimLab。
+   (3) 右键点击「安装中文补丁.bat」→「以管理员身份运行」。
+       脚本会自动识别安装目录、备份英文原版为 picsimlab_en_backup.exe 并替换。
+   (4) 如需切回官方英文原版，右键运行「还原英文原版.bat」即可。
+
+4. 常见问题
+   - 仅替换 picsimlab.exe，不改变内部控件 ID、元件标识及 .pzw / .pcf 工程格式，
+     与官方英文版工程 100% 互通。
+   - 若杀毒软件误报无签名 EXE（常见为 360 QVM 启发式提示），可将文件恢复并加入信任区。
+
+5. 开源协议与版权
+   - 本项目基于 GNU GPL v2 协议发布（详见同目录 COPYING）。
+   - 上游仓库：https://github.com/lcgamboa/picsimlab
+   - 原作者：Luis Claudio Gambôa Lopes <lcgamboa@yahoo.com>
+   - 简体中文汉化分支：https://github.com/mrdwy/picsimlab
