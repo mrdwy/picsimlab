@@ -14,11 +14,14 @@
   - `超声波测距 (Ultrasonic HC-SR04)`
 - **100% 兼容上游工程文件**：集中式翻译层位于 [`src/i18n_zh.h`](src/i18n_zh.h) 与 [`src/i18n_zh.cc`](src/i18n_zh.cc)，仅改写显示文本，不改动内部 `Name`、开发板/芯片 ID 或 `.pzw` / `.pcf` / `.ppa` 格式。
 
-## 下载与使用（Windows 64 位绿色版）
+## 下载与使用（Windows 64 位安装版 & 绿色便携版）
 
-1. 前往 [Releases](https://github.com/mrdwy/picsimlab/releases) 下载 `PICSimLab_0.9.3_zh_CN_win64.zip`。
-2. 解压到不含中文与空格的路径（推荐如 `C:\Tools\PICSimLab_zh`）。
-3. 双击运行 `picsimlab_win64\picsimlab.exe`。
+前往 [Releases](https://github.com/mrdwy/picsimlab/releases) 下载：
+
+- **安装版（推荐，与官方安装包一致）**：`PICSimLab_0.9.3_zh_CN_win64_setup.exe`
+  双击运行安装向导，自动创建桌面与开始菜单快捷方式，关联 `.pzw` 工程文件与 `.sterm` 串口终端文件，覆盖旧版时自动卸载旧版本。
+- **绿色便携版**：`PICSimLab_0.9.3_zh_CN_win64.zip`
+  解压到不含中文与空格的路径（推荐如 `C:\Tools\PICSimLab_zh`），双击运行 `picsimlab_win64\picsimlab.exe`。
 
 ### ESP32-DevKitC + ESP-IDF 速查
 
@@ -31,7 +34,10 @@
 
 ## 云端编译说明
 
-本分支通过 GitHub Actions 工作流 [`.github/workflows/build-win64-zh.yml`](.github/workflows/build-win64-zh.yml) 在 Ubuntu 24.04 上使用 MinGW-w64 + 上游预编译 `w64-dev.zip` 交叉编译生成 `PICSimLab_0.9.3_zh_CN_win64.zip`（支持手动 `workflow_dispatch` 与 `v*` 标签自动发版）。
+本分支通过 GitHub Actions 工作流 [`.github/workflows/build-win64-zh.yml`](.github/workflows/build-win64-zh.yml) 自动完成编译与双格式打包（支持手动 `workflow_dispatch` 与 `v*` 标签自动发版）：
+
+1. 在 Ubuntu 24.04 上使用 MinGW-w64 + 上游预编译 `w64-dev.zip` 交叉编译生成绿色便携版 `PICSimLab_0.9.3_zh_CN_win64.zip`。
+2. 在 Windows (`windows-latest`) 上使用 Inno Setup 6 与 [`package/picsimlab64_zh.iss`](package/picsimlab64_zh.iss) 打包生成官方同款安装版 `PICSimLab_0.9.3_zh_CN_win64_setup.exe`。
 
 ## 致谢与协议
 

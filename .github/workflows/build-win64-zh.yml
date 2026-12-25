@@ -81,30 +81,116 @@ jobs:
           name: PICSimLab_0.9.3_zh_CN_win64
           path: dist/PICSimLab_0.9.3_zh_CN_win64.zip
 
+  package-installer:
+    needs: build-win64
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download portable Win64 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: PICSimLab_0.9.3_zh_CN_win64
+          path: artifact
+
+      - name: Extract picsimlab_win64 bundle
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Expand-Archive -Path 'artifact\PICSimLab_0.9.3_zh_CN_win64.zip' -DestinationPath '.' -Force
+          foreach ($req in @('picsimlab_win64\picsimlab.exe', 'picsimlab_win64\COPYING', 'picsimlab_win64\share\picsimlab.ico')) {
+            if (-not (Test-Path $req)) {
+              throw "Missing required file: $req"
+            }
+          }
+
+      - name: Ensure Inno Setup 6 and Simplified Chinese messages
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          $isl = 'C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimplified.isl'
+          if (-not (Test-Path $iscc) -or -not (Test-Path $isl)) {
+            choco upgrade innosetup -y --no-progress
+          }
+          if (-not (Test-Path $iscc)) {
+            throw "ISCC.exe not found at $iscc"
+          }
+          if (-not (Test-Path $isl)) {
+            New-Item -ItemType Directory -Force -Path (Split-Path $isl) | Out-Null
+            Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimplified.isl' -OutFile $isl -UseBasicParsing
+          }
+          Get-Item $iscc, $isl | Format-Table FullName, Length -AutoSize
+
+      - name: Build Win64 installer (_setup.exe)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          $src = (Resolve-Path 'picsimlab_win64').Path
+          $out = (Resolve-Path 'dist').Path
+          & 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe' "/DSourceDir=$src" "/DOutputDir=$out" "package\picsimlab64_zh.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Item 'dist\PICSimLab_0.9.3_zh_CN_win64_setup.exe' | Format-List Name, Length
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PICSimLab_0.9.3_zh_CN_win64_setup
+          path: dist/PICSimLab_0.9.3_zh_CN_win64_setup.exe
+
+  publish-release:
+    needs: [build-win64, package-installer]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Verify release files
+        run: |
+          set -euo pipefail
+          ls -lh release/
+          test -f release/PICSimLab_0.9.3_zh_CN_win64_setup.exe
+          test -f release/PICSimLab_0.9.3_zh_CN_win64.zip
+
       - name: Publish GitHub Release on tag
-        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/PICSimLab_0.9.3_zh_CN_win64.zip
+          files: |
+            release/PICSimLab_0.9.3_zh_CN_win64_setup.exe
+            release/PICSimLab_0.9.3_zh_CN_win64.zip
           name: "PICSimLab 0.9.3 简体中文版 (${{ github.ref_name }})"
           body: |
-            ## PICSimLab 0.9.3 简体中文版（Windows 64 位绿色免安装）
+            ## PICSimLab 0.9.3 简体中文版（Windows 64 位安装版 & 绿色便携版）
 
             基于上游开源项目 [lcgamboa/picsimlab](https://github.com/lcgamboa/picsimlab)（`0.9.3`，GPL-2.0 协议）制作的简体中文汉化分支。
+
+            ### 下载选择
+            - **安装版（推荐，与官方安装包一致）**：`PICSimLab_0.9.3_zh_CN_win64_setup.exe`
+              - 使用 Inno Setup 6 打包，支持简体中文/英文安装向导
+              - 自动创建开始菜单与桌面快捷方式，关联 `.pzw` 工程与 `.sterm` 串口终端文件
+              - 沿用上游 `AppId`，覆盖旧版本时自动静默卸载旧版
+            - **绿色便携版**：`PICSimLab_0.9.3_zh_CN_win64.zip`
+              - 解压到**纯英文路径**（例如 `C:\Tools\PICSimLab_zh`），双击 `picsimlab_win64\picsimlab.exe` 即可运行
 
             ### 汉化特点
             - **界面全面汉化**：主窗口、示波器、参数配置、工程向导、外设元件窗口（Spare parts）、虚拟串口终端、QEMU 参数配置、状态栏与提示弹窗均采用 UTF-8 简体中文。
             - **外设元件中英双语**：如 `OLED 屏 (LCD ssd1306)`、`直流电机 (DC Motor)`、`旋转编码器 (Encoder)`，方便新手识别又保留原型号便于检索资料。
             - **100% 兼容上游工程**：只修改界面显示文字，不改变内部控件 ID、元件标识与 `.pzw` / `.pcf` 工程格式，可与官方英文版无缝互通。
 
-            ### 使用说明
-            1. 下载下方 `PICSimLab_0.9.3_zh_CN_win64.zip` 并解压到**纯英文路径**（例如 `C:\Tools\PICSimLab_zh`）。
-            2. 双击运行 `picsimlab_win64\picsimlab.exe`。
-            3. 模拟 ESP32-DevKitC 时，用 ESP-IDF 编译并打包合并镜像：
-               ```powershell
-               idf.py merge-bin -o build/merged-flash.bin --fill-flash-size 4MB
-               ```
-               然后在菜单 `文件 -> 加载 Bin 固件` 加载即可；在 `模块 -> 外设元件 (Spare parts)` 中添加 OLED、电机、编码器等外设。
+            ### ESP32-DevKitC 使用提示
+            用 ESP-IDF 编译并打包合并镜像：
+            ```powershell
+            idf.py merge-bin -o build/merged-flash.bin --fill-flash-size 4MB
+            ```
+            然后在菜单 `文件 -> 加载 Bin 固件` 加载即可；在 `模块 -> 外设元件 (Spare parts)` 中添加 OLED、电机、编码器等外设。
 
             ### 开源协议与致谢
             - 原作者：Luis Claudio Gambôa Lopes（`<lcgamboa@yahoo.com>`）
