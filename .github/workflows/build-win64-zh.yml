@@ -21,14 +21,25 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            make wget unzip zip ccache \
+            make wget curl jq unzip zip ccache \
             mingw-w64-common mingw-w64-x86-64-dev \
             gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64
 
       - name: Download upstream Windows 64-bit dev kit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          DEV_URL="https://github.com/lcgamboa/picsimlab/releases/download/latestbuild/PICSimLab_0.9.3_261220_w64-dev.zip"
+          FALLBACK_URL="https://github.com/lcgamboa/picsimlab/releases/download/v0.9.3/PICSimLab_0.9.3_260920_w64-dev.zip"
+          DEV_URL="$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/lcgamboa/picsimlab/releases/tags/latestbuild" \
+            | jq -r '.assets[] | select(.name | endswith("_w64-dev.zip")) | .browser_download_url' \
+            | head -n 1 || true)"
+          if [ -z "${DEV_URL}" ]; then
+            echo "latestbuild w64-dev.zip not found, falling back to stable v0.9.3"
+            DEV_URL="${FALLBACK_URL}"
+          fi
+          echo "Downloading: ${DEV_URL}"
           wget -q --show-progress -O /tmp/w64-dev.zip "${DEV_URL}"
           unzip -q -o /tmp/w64-dev.zip -d "${GITHUB_WORKSPACE}"
           if [ ! -d "dev_w64" ] || [ ! -d "picsimlab_win64" ]; then
