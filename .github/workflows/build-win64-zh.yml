@@ -145,23 +145,21 @@ jobs:
             }
           }
 
-      - name: Ensure Inno Setup 6 and Simplified Chinese messages
+      - name: Ensure Inno Setup 6
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
-          $isl = 'C:\Program Files (x86)\Inno Setup 6\Languages\ChineseSimplified.isl'
-          if (-not (Test-Path $iscc) -or -not (Test-Path $isl)) {
-            choco upgrade innosetup -y --no-progress
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
           }
           if (-not (Test-Path $iscc)) {
             throw "ISCC.exe not found at $iscc"
           }
-          if (-not (Test-Path $isl)) {
-            New-Item -ItemType Directory -Force -Path (Split-Path $isl) | Out-Null
-            Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimplified.isl' -OutFile $isl -UseBasicParsing
+          if (-not (Test-Path 'package\ChineseSimplified.isl')) {
+            throw "Missing package\ChineseSimplified.isl"
           }
-          Get-Item $iscc, $isl | Format-Table FullName, Length -AutoSize
+          Get-Item $iscc, 'package\ChineseSimplified.isl' | Format-Table FullName, Length -AutoSize
 
       - name: Build Win64 installer (_setup.exe)
         shell: pwsh
